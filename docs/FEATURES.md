@@ -125,9 +125,10 @@
 
 ## Home
 
-- An editorial landing page: a public-lab badge, the "Crack the code. Keep your privacy." display headline with a
-  gradient second line, the three primary actions, icon feature chips and a privacy note.
-- The 3D QR field sits in a framed specimen stage with a live-status row, a pulsing indicator and a click/drag hint.
+- An editorial landing page in the reference composition: a four-line "Crack the code. Keep your privacy." display
+  headline set in Archivo Black, with a teal-to-blue and a blue-to-magenta gradient line.
+- The 3D QR field sits in a clean specimen stage on the right, followed by the three primary actions, the icon
+  feature chips and a privacy note; a caption inside the stage explains the click/drag controls.
 - Below the fold: the feature marquee, six room cards, this device's stats and the privacy reasons.
 
 ## Shell and accessibility
