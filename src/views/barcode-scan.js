@@ -3,6 +3,7 @@ import { checkScanned, formatById } from '../engines/formats.js';
 import { icon, esc, $, toast, copyText, burst, loadImage } from '../app/ui.js';
 import { store } from '../app/store.js';
 import { ensure } from '../app/loader.js';
+import { openCamera, describeCameraError } from '../app/camera.js';
 
 const MAP = { EAN_13: 'ean13', EAN_8: 'ean8', UPC_A: 'upca', UPC_E: 'upce', CODE_128: 'code128', CODE_39: 'code39', ITF: 'itf', CODABAR: 'codabar', DATA_MATRIX: 'datamatrix', PDF_417: 'pdf417', AZTEC: 'aztec' };
 
@@ -53,6 +54,7 @@ export default {
             <div class="row" style="margin-bottom:12px">
               <button class="btn primary" id="bs-start">${icon('camera')}Start camera</button>
               <button class="btn" id="bs-stop" disabled>${icon('pause')}Stop</button>
+              <button class="btn" id="bs-fallback" type="button" hidden>${icon('image')}Use an image</button>
             </div>
             <div class="stage-3d" style="height:auto;aspect-ratio:4/3;min-height:220px">
               <video id="bs-video" playsinline muted style="width:100%;height:100%;object-fit:cover;display:block" aria-label="Camera preview"></video>
@@ -143,6 +145,7 @@ export default {
       video.srcObject = null;
       $('#bs-start', el).disabled = false;
       $('#bs-stop', el).disabled = true;
+      $('#bs-fallback', el).hidden = true;
       state.textContent = 'The camera is off. It starts only when you press Start.';
     };
 
@@ -150,19 +153,21 @@ export default {
       try {
         await ensureZx();
         state.textContent = 'Asking for camera permission…';
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        stream = await openCamera('environment');
         video.srcObject = stream;
         await video.play();
         $('#bs-start', el).disabled = true;
         $('#bs-stop', el).disabled = false;
+        $('#bs-fallback', el).hidden = true;
         state.textContent = 'Hold the barcode steady in the frame.';
         lastTick = 0;
         raf = requestAnimationFrame(loop);
       } catch (e) {
         stopCamera();
-        const denied = e && e.name === 'NotAllowedError';
-        state.textContent = denied ? 'Camera permission was refused. Allow it in your site settings, or use an image.' : 'The camera could not start here. Use an image instead.';
-        toast(state.textContent, 'bad', 'camera');
+        const msg = describeCameraError(e);
+        state.textContent = msg;
+        $('#bs-fallback', el).hidden = false;
+        toast(msg, 'bad', 'camera');
       }
     };
 
@@ -196,7 +201,11 @@ export default {
     $('#bs-stop', el).addEventListener('click', stopCamera);
     const file = $('#bs-file', el);
     const drop = $('#bs-drop', el);
-    drop.addEventListener('click', () => file.click());
+    $('#bs-fallback', el).addEventListener('click', () => {
+      drop.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      drop.focus({ preventScroll: true });
+    });
+    drop.addEventListener('click', (e) => { e.preventDefault(); file.click(); });
     drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
     file.addEventListener('change', () => file.files[0] && decodeImage(file.files[0]));
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));

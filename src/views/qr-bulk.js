@@ -88,7 +88,7 @@ export default {
     };
 
     file.addEventListener('change', () => file.files[0] && readFile(file.files[0]));
-    drop.addEventListener('click', () => file.click());
+    drop.addEventListener('click', (e) => { e.preventDefault(); file.click(); });
     drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
