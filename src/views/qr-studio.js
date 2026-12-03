@@ -172,7 +172,11 @@ export default {
         $('#qr-preview', el).innerHTML = '<p class="muted">Fill in the fields to see the code.</p>';
         $('#qr-checks', el).innerHTML = '';
         $('#qr-test', el).innerHTML = '';
+        // Do not keep the previous payload's numbers beside an empty form.
+        $('#qr-bytes', el).textContent = '';
         STATE.canvas = null;
+        STATE.payload = '';
+        STATE.bytes = 0;
         return;
       }
       STATE.payload = built.payload;

@@ -32,6 +32,9 @@ export function go(path) {
 async function render() {
   const mine = ++token;
   const { path, query } = parseHash(location.hash);
+  // A hash change is a navigation: each page opens at its top, not at the
+  // previous page's scroll offset.
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   let match = null;
   for (const r of routes) {
     const m = r.re.exec(path);

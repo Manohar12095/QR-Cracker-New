@@ -12,6 +12,12 @@ const MODULES = [
   { path: '/quiz', title: 'Quiz', icon: 'gamepad-2', text: 'Practice, timed rounds, a daily challenge, streaks and achievements. Everything stays on your device.' },
 ];
 
+const HERO_CHIPS = [
+  ['qr-code', '21 QR content types'],
+  ['barcode', '14 barcode formats'],
+  ['lock', '13 encodings · 13 ciphers'],
+];
+
 const FEATURES = ['21 QR content types', '14 barcode formats', '13 encodings and 13 classical ciphers', 'Modern cryptography in your browser', 'Live 3D QR, barcode and rotor views', 'Works offline after the first visit', 'No accounts. No database. No tracking.'];
 
 function deviceStats() {
@@ -29,21 +35,32 @@ export default {
   title: 'Home',
   async mount(el, { go }) {
     el.innerHTML = `
-      <section class="hero">
+      <section class="hero landing-hero">
         <div class="hero-copy reveal in">
+          <span class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Public lab · v4.0 · no sign-in</span>
           <span class="eyebrow">Explore · Encode · Decode · Learn</span>
-          <h1>Crack the code.<br><span class="grad">Keep your privacy.</span></h1>
+          <h1 class="hero-title">Crack the code.<br><span class="grad">Keep your privacy.</span></h1>
           <p class="lead">A public lab for QR codes, barcodes, ciphers and cryptography. It runs on your device: no sign-in, no database, and no tracking.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#/qr">${icon('qr-code')}Create a QR code</a>
+            <a class="btn primary hero-cta" href="#/qr">${icon('qr-code')}Create a QR code</a>
             <a class="btn" href="#/qr/scan">${icon('scan')}Scan something</a>
             <a class="btn ghost" href="#/learn">${icon('book-open')}Start learning</a>
           </div>
-          <div class="hero-chips">${FEATURES.slice(0, 4).map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>
+          <div class="hero-chips">${HERO_CHIPS.map(([ic, text]) => `<span class="chip">${icon(ic)}${esc(text)}</span>`).join('')}</div>
+          <p class="hero-note">${icon('shield-check')}Modern cryptography in your browser. Nothing leaves this device.</p>
         </div>
-        <div class="hero-stage reveal" id="hero-stage">
-          <canvas id="hero-canvas" role="img" aria-label="A 3D field of cubes that forms real QR codes. Click it to morph to the next code."></canvas>
-          <span class="stage-note">Click the field to morph · drag the pointer to turn</span>
+        <div class="hero-frame reveal" id="hero-stage">
+          <div class="hero-frame-top">
+            <span class="stage-status"><span class="stage-pulse" aria-hidden="true"></span>Live 3D field</span>
+            <span class="stage-meta">37 × 37 cubes</span>
+          </div>
+          <div class="hero-canvas-wrap">
+            <canvas id="hero-canvas" role="img" aria-label="A 3D field of cubes that forms real QR codes. Click it to morph to the next code."></canvas>
+          </div>
+          <div class="hero-frame-bottom">
+            <span class="stage-note">${icon('sparkles')}Click the field to morph</span>
+            <span class="stage-meta">Drag to turn</span>
+          </div>
         </div>
       </section>
 
@@ -81,8 +98,8 @@ export default {
     try {
       hero = await mountHero(canvas, ['https://qr-cracker.vercel.app', 'EXPLORE · ENCODE · DECODE · LEARN', 'IN NET · QR CRACKER LAB 4.0']);
     } catch (e) {
-      const stage = el.querySelector('#hero-stage');
-      stage.innerHTML = `<div class="empty-state" style="padding-top:44%"><p>The 3D view needs WebGL, which this browser does not offer. Everything else still works.</p></div>`;
+      const stage = el.querySelector('.hero-canvas-wrap');
+      if (stage) stage.innerHTML = '<div class="empty-state"><p>The 3D view needs WebGL, which this browser does not offer. Everything else still works.</p></div>';
     }
     el.querySelectorAll('.module-card').forEach((c) => tilt(c, 7));
     const stopReveal = revealOnScroll(el);

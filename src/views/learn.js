@@ -56,7 +56,6 @@ function card(l) {
 
 function renderIndex(el, all, level, query, go) {
   const p = progress(all);
-  const filtered = all.filter((l) => (level === 'all' || l.level === level) && (!query || (l.title + ' ' + l.summary).toLowerCase().includes(query)));
   const last = store.get('progress.lastLesson', null);
   el.innerHTML = `
     <div class="module-head"><span class="icon-badge">${icon('book-open')}</span><div><h1>Learning Centre</h1><p>${p.done} of ${p.total} lessons done. Each lesson has a live demo and exercises.</p></div></div>
@@ -69,13 +68,27 @@ function renderIndex(el, all, level, query, go) {
         ${last ? `<a class="btn small primary" href="#/learn/${last}">${icon('play')}Continue</a>` : ''}
       </div>
     </div>
-    <div class="grid-3" id="lesson-grid">${filtered.map(card).join('') || '<p class="muted">No lesson matches. Try another search.</p>'}</div>`;
-  el.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => renderIndex(el, all, b.dataset.level, query, go)));
+    <div class="grid-3" id="lesson-grid"></div>`;
+  const grid = $('#lesson-grid', el);
+  const bindCards = () => {
+    grid.querySelectorAll('.card-link').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
+    grid.querySelectorAll('.tilt').forEach((t) => tilt(t, 6));
+    grid.querySelectorAll('.card-link').forEach((a) => a.classList.add('reveal', 'in'));
+  };
+  // Paint only the results grid, so the search box keeps its focus and caret.
+  const paint = (needle) => {
+    const filtered = all.filter((l) => (level === 'all' || l.level === level) && (!needle || (l.title + ' ' + l.summary).toLowerCase().includes(needle)));
+    grid.innerHTML = filtered.map(card).join('') || '<p class="muted">No lesson matches. Try another search.</p>';
+    bindCards();
+  };
+  paint(query);
+  el.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => {
+    const needle = ($('#lesson-q', el)?.value || '').trim().toLowerCase();
+    renderIndex(el, all, b.dataset.level, needle, go);
+  }));
   const q = $('#lesson-q', el);
-  q.addEventListener('input', debounce(() => renderIndex(el, all, level, q.value.trim().toLowerCase(), go), 160));
-  el.querySelectorAll('.card-link').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
-  el.querySelectorAll('.tilt').forEach((t) => tilt(t, 6));
-  el.querySelectorAll('.card-link').forEach((a) => a.classList.add('reveal', 'in'));
+  // `input` covers typing, paste and programmatic fills; no debounce so a fill filters immediately.
+  q.addEventListener('input', () => paint(q.value.trim().toLowerCase()));
 }
 
 function demoHtml(slug) {

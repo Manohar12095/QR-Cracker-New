@@ -1,5 +1,30 @@
 # Changelog
 
+## 4.0.2: landing page refresh and QA fixes
+
+### Changed
+
+- The home page is now an editorial landing page: a public-lab badge, a tighter four-line display headline with a
+  gradient second line, icon feature chips, a privacy note, and the 3D QR field in a framed specimen stage with a
+  live-status row, a pulsing indicator and a bottom hint bar.
+- The feature marquee is contained to the page width with a soft edge fade, so it no longer peeks past the dock.
+
+### Fixed
+
+- The quiz summary counted the correct answer's index instead of whether the answer was right, so a round could
+  report `4 of 5 correct` when only one answer matched. The summary, review and XP now agree.
+- On narrow screens the lesson sidebar stayed sticky and pinned itself over the article, swallowing clicks on the
+  exercises and the Previous/Next and complete buttons. It now flows above the article.
+- Clearing a required QR field left the previous payload's byte count in the preview panel; it is cleared with the
+  rest of the preview now.
+- Toasts no longer intercept pointer events, so they cannot block the buttons underneath them; at most three stack
+  and they dismiss sooner.
+- Hash navigation now scrolls to the top of the new page instead of keeping the previous page's offset.
+- Lesson search filters on the `input` event and repaints only the results grid, so typing, paste and programmatic
+  fills all work and the search box keeps its focus.
+- The script-matrix segmented control no longer wraps onto two lines.
+- Page and footer spacing give the bottom dock more clearance.
+
 ## 4.0.1: bottom dock and UI fixes
 
 ### Changed

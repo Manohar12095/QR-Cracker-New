@@ -123,6 +123,13 @@
 - History on or off; clear history.
 - Download all local data as JSON; erase everything.
 
+## Home
+
+- An editorial landing page: a public-lab badge, the "Crack the code. Keep your privacy." display headline with a
+  gradient second line, the three primary actions, icon feature chips and a privacy note.
+- The 3D QR field sits in a framed specimen stage with a live-status row, a pulsing indicator and a click/drag hint.
+- Below the fold: the feature marquee, six room cards, this device's stats and the privacy reasons.
+
 ## Shell and accessibility
 
 - Floating dock pinned to the bottom on every screen: QR, Barcode, Cipher, Learn, Quiz, Tools, plus search, theme and settings.

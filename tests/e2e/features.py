@@ -126,15 +126,35 @@ with sync_playwright() as p:
     pg.goto(U + "#/learn", wait_until="networkidle")
     pg.goto(U + "#/quiz", wait_until="networkidle")
     pg.click("#daily-go")
+    correct = 0
     for _ in range(5):
         pg.wait_for_selector(".quiz-opt", timeout=10000)
+        # Always pick the first option; remember whether that option was the right one.
         pg.click(".quiz-opt >> nth=0")
         pg.wait_for_selector("#explain .quiz-explain", timeout=5000)
+        if pg.evaluate("document.querySelectorAll('.quiz-opt')[0].classList.contains('right')"):
+            correct += 1
         pg.click("#q-next")
-    pg.wait_for_selector("text=Round complete", timeout=10000)
+    pg.wait_for_selector("#review", timeout=10000)
     check("daily challenge completes and shows results", pg.locator("text=Round complete").count() == 1 or pg.locator("text=Perfect round").count() == 1)
+    summary = pg.inner_text(".module-head p")
+    check("quiz summary reports the real score", f"{correct} of 5 correct" in summary, f"expected {correct} of 5 · got {summary!r}")
+    pg.click("#review")
+    low = pg.locator("#review-box .finding.low").count()
+    check("quiz review agrees with the summary", low == correct, f"review lows {low} vs score {correct}")
     daily = pg.evaluate("JSON.parse(localStorage.getItem('qrlab:v4')||'{}').quiz?.dailyDone||null")
     check("daily completion is recorded for today", daily is not None, daily)
+
+    # Lesson search filters on the input event, so typing, paste and programmatic fill all work.
+    pg.goto(U + "#/learn", wait_until="networkidle")
+    pg.fill("#lesson-q", "caesar")
+    pg.wait_for_timeout(200)
+    count = pg.locator("#lesson-grid .card-link").count()
+    check("lesson search filters on programmatic input", 0 < count <= 3, count)
+    check("lesson search keeps the search box focused", pg.evaluate("document.activeElement && document.activeElement.id === 'lesson-q'"))
+    pg.fill("#lesson-q", "")
+    pg.wait_for_timeout(150)
+    check("clearing the lesson search restores the list", pg.locator("#lesson-grid .card-link").count() >= 19, pg.locator("#lesson-grid .card-link").count())
 
     # Lesson demos: the encoding demo updates as you type
     pg.goto(U + "#/learn/caesar-cipher", wait_until="networkidle")
