@@ -1,4 +1,5 @@
 /* Design tokens: three themes, one type scale, one motion scale. Every colour in the app comes from here. */
+@font-face { font-family: "Archivo Black"; src: url("../assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Syne"; src: url("../assets/fonts/syne-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Syne"; src: url("../assets/fonts/syne-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -9,6 +10,7 @@
 
 :root {
   --font-display: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-hero: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
   --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --fs-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
@@ -45,6 +47,8 @@
   --ok: #7dffb2;
   --bad: #ff7b8a;
   --grad: linear-gradient(115deg, #7cf6ff 0%, #b28bff 40%, #ff5fa2 72%, #ffd166 100%);
+  --hero-grad-a: linear-gradient(100deg, #7cf6ff 0%, #b28bff 100%);
+  --hero-grad-b: linear-gradient(100deg, #b28bff 0%, #ff5fa2 100%);
   --grad-soft: linear-gradient(135deg, rgba(124, 246, 255, .18), rgba(178, 139, 255, .14) 45%, rgba(255, 95, 162, .12));
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   --on-accent: #07060c;
@@ -69,6 +73,8 @@
   --ok: #86efac;
   --bad: #fda4af;
   --grad: linear-gradient(115deg, #5eead4 0%, #818cf8 50%, #f0abfc 100%);
+  --hero-grad-a: linear-gradient(100deg, #5eead4 0%, #818cf8 100%);
+  --hero-grad-b: linear-gradient(100deg, #818cf8 0%, #f0abfc 100%);
   --grad-soft: linear-gradient(135deg, rgba(94, 234, 212, .16), rgba(129, 140, 248, .14) 50%, rgba(240, 171, 252, .1));
   --shadow: 0 30px 80px rgba(2, 6, 23, 0.6);
   --on-accent: #050a1c;
@@ -94,6 +100,8 @@
   --ok: #047857;
   --bad: #b91c1c;
   --grad: linear-gradient(115deg, #0f766e 0%, #4338ca 50%, #be185d 100%);
+  --hero-grad-a: linear-gradient(100deg, #0f766e 0%, #2563eb 100%);
+  --hero-grad-b: linear-gradient(100deg, #2563eb 0%, #be185d 100%);
   --grad-soft: linear-gradient(135deg, rgba(15, 118, 110, .12), rgba(67, 56, 202, .1) 50%, rgba(190, 24, 93, .08));
   --shadow: 0 24px 60px rgba(60, 50, 20, 0.14);
   --on-accent: #ffffff;

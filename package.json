@@ -1,6 +1,6 @@
 {
   "name": "qr-cracker-3d",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "private": true,
   "type": "module",
   "description": "IN NET QR Cracker Lab 4.0: a public, client-side 3D web app for QR codes, barcodes, ciphers, learning and quizzes. No accounts, no database, no tracking.",

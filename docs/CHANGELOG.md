@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.0.3: reference landing composition
+
+### Changed
+
+- The hero now follows the reference image: a compact four-line display headline set in Archivo Black, with
+  "Keep your" in a teal-to-blue gradient and "privacy." in a blue-to-magenta gradient.
+- The 3D specimen stage, the three actions, the icon chips and the privacy note now share the right column, so the
+  left column is purely editorial: eyebrow, headline and description.
+- Removed the status bar and badge from the stage; a single caption inside the card explains the click and drag.
+- The three feature chips sit on one row at desktop widths and the hero fills the first screen, keeping the
+  marquee below the fold.
+- Added Archivo Black (SIL Open Font License) as the hero display face; every other heading still uses Syne.
+
 ## 4.0.2: landing page refresh and QA fixes
 
 ### Changed
