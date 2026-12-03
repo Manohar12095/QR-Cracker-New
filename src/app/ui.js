@@ -41,8 +41,8 @@ export function toast(message, kind = 'info', iconName = 'info') {
   if (!box) return;
   const el = html(`<div class="toast ${kind}" role="status">${icon(iconName)}<span>${esc(message)}</span></div>`);
   box.append(el);
-  while (box.children.length > 4) box.firstElementChild.remove();
-  setTimeout(() => el.remove(), 3800);
+  while (box.children.length > 3) box.firstElementChild.remove();
+  setTimeout(() => el.remove(), 3400);
 }
 
 export function download(filename, blob) {

@@ -64,6 +64,22 @@ with sync_playwright() as p:
         check(f"{label} {w}x{h}: no page or console errors", not errs, errs[:3])
         ctx.close()
 
+    # On a narrow screen the lesson sidebar must flow above the article instead of
+    # sticking over it and swallowing clicks on the exercises.
+    ctx = b.new_context(viewport={"width": 560, "height": 800}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
+    pg.goto(U + "#/learn/caesar-cipher", wait_until="networkidle")
+    pg.wait_for_timeout(500)
+    res = pg.evaluate("""() => {
+      const nav = document.querySelector('.lesson-nav');
+      const art = document.querySelector('.lesson-layout article');
+      if (!nav || !art) return null;
+      const n = nav.getBoundingClientRect(), a = art.getBoundingClientRect();
+      return { position: getComputedStyle(nav).position, overlap: n.bottom > a.top + 1 && n.top < a.bottom - 1 };
+    }""")
+    check("lesson sidebar flows above the article on a narrow screen", res and res["position"] == "static" and not res["overlap"], res)
+    ctx.close()
+
     # Mobile accessibility on a phone viewport, including WCAG 2.2 target size.
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     pg = ctx.new_page()

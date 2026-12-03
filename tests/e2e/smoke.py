@@ -47,6 +47,10 @@ with sync_playwright() as p:
     page.evaluate("document.querySelector('[data-skip]').click()")
     page.wait_for_timeout(250)
     check("skip link focuses content without changing the route", page.evaluate("location.hash !== '#view' && document.activeElement && document.activeElement.id === 'view'"))
+    check("toasts never block clicks", page.evaluate("getComputedStyle(document.querySelector('#toasts')).pointerEvents") == "none")
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_timeout(400)
+    check("footer clears the bottom dock", page.evaluate("(() => { const f = document.querySelector('.foot').getBoundingClientRect(); const d = document.querySelector('.dock').getBoundingClientRect(); return f.bottom <= d.top + 1; })()"))
 
     for r in ROUTES:
         page.goto(U + r, wait_until="networkidle")
@@ -90,6 +94,13 @@ with sync_playwright() as p:
     except ImportError:
         print("SKIP decode check (install zxing-cpp pillow numpy)")
 
+    # Emptying a required field must clear the old preview's byte count too.
+    page.fill("#f-url", "")
+    page.wait_for_timeout(500)
+    check("empty required field clears the QR byte count", page.inner_text("#qr-bytes").strip() == "", page.inner_text("#qr-bytes"))
+    page.fill("#f-url", "https://example.com/menu")
+    page.wait_for_timeout(600)
+
     # Barcode: EAN-13 with check digit added; downloaded PNG decodes
     page.goto(U + "#/barcode", wait_until="networkidle")
     page.wait_for_selector("#bc-preview canvas", timeout=20000)
@@ -122,6 +133,15 @@ with sync_playwright() as p:
     page.fill("#det-in", "SGVsbG8sIFdvcmxkIQ==")
     page.wait_for_timeout(400)
     check("detector finds Base64", "Base64" in page.inner_text("#det-out"), page.inner_text("#det-out")[:200])
+
+    # The matrix segmented control must stay on one line.
+    page.goto(U + "#/cipher/matrix", wait_until="networkidle")
+    page.wait_for_timeout(300)
+    check("matrix segmented control stays on one line", page.evaluate("""(() => {
+      const s = document.querySelector('.seg');
+      const b = s && s.querySelector('button');
+      return !!s && !!b && getComputedStyle(s).flexWrap === 'nowrap' && s.getBoundingClientRect().height < b.getBoundingClientRect().height * 1.8;
+    })()"""))
 
     # Modern cryptography: SHA-256 of abc is known
     page.goto(U + "#/cipher/modern", wait_until="networkidle")
@@ -157,6 +177,14 @@ with sync_playwright() as p:
     page.wait_for_timeout(200)
     check("paper theme applies", page.evaluate("document.documentElement.dataset.theme") == "paper")
     page.click("button[data-set='theme'][data-value='prism']")
+
+    # Navigation resets the scroll offset instead of keeping the old page's position.
+    page.goto(U + "#/learn", wait_until="networkidle")
+    page.evaluate("window.scrollTo(0, 520)")
+    page.wait_for_timeout(200)
+    page.click(".dock a[href='#/qr']")
+    page.wait_for_timeout(600)
+    check("navigating resets the scroll to the top", page.evaluate("window.scrollY") == 0, page.evaluate("window.scrollY"))
 
     # Command palette
     page.goto(U + "#/", wait_until="networkidle")

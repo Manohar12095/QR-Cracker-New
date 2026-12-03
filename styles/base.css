@@ -77,10 +77,10 @@ pre { background: var(--surface-solid); border: 1px solid var(--border); border-
 /* Every icon has a sane default size; each context sets its own when it needs one. */
 svg.ico { width: 20px; height: 20px; flex: none; vertical-align: middle; }
 
-main.view { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 132px; outline: none; }
+main.view { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 150px; outline: none; }
 /* The router moves focus to the page container for screen readers; that container should not show a focus ring. */
 main.view:focus, main.view:focus-visible { outline: none; box-shadow: none; }
-.foot { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto calc(118px + env(safe-area-inset-bottom)); padding: var(--space-5) 0; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--fs-sm); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+.foot { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto calc(140px + env(safe-area-inset-bottom)); padding: var(--space-5) 0; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--fs-sm); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
 .foot p { margin: 0; }
 .foot-credit { flex-basis: 100%; padding-top: var(--space-3); border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
 .foot-credit strong { color: var(--text); font-weight: 700; }
@@ -94,8 +94,8 @@ main.view:focus, main.view:focus-visible { outline: none; box-shadow: none; }
   .brand-text { display: none; }
   .brand { padding: 4px; }
   .brand-logo { height: 42px; }
-  main.view { padding-top: 24px; padding-bottom: 120px; }
-  .foot { margin-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  main.view { padding-top: 24px; padding-bottom: 136px; }
+  .foot { margin-bottom: calc(128px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) {
   #theme-btn { display: none; }

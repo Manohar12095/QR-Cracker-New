@@ -144,7 +144,9 @@ export default {
         const seconds = (performance.now() - started) / 1000;
         const ok = k >= 0 && isCorrect(q, k);
         const xp = xpForAnswer(q, ok, seconds, state.timed);
-        answers.push({ id: q.id, category: q.category, question: q.question, options: q.options, correct: q.correct, chosen: k, correctFlag: ok, xp, seconds: Math.round(seconds * 10) / 10 });
+        // `correct` is the engine's boolean contract (finishSession counts the truthy ones).
+        // Keep the right option's index separately so the review can show it.
+        answers.push({ id: q.id, category: q.category, question: q.question, options: q.options, correct: ok, correctIndex: q.correct, chosen: k, correctFlag: ok, xp, seconds: Math.round(seconds * 10) / 10 });
         opts.forEach((o, j) => {
           o.disabled = true;
           if (j === q.correct) o.classList.add('right');
@@ -253,7 +255,7 @@ export default {
       });
       $('#review', el).addEventListener('click', () => {
         $('#review-box', el).innerHTML = answers.map((a, i) => `
-          <div class="finding ${a.correctFlag ? 'low' : 'high'}"><strong>${i + 1}. ${esc(a.question)}</strong><br><span class="small">Your answer: ${a.chosen < 0 ? '(no answer)' : esc(a.options[a.chosen])} · Correct: ${esc(a.options[a.correct])}</span></div>`).join('');
+          <div class="finding ${a.correctFlag ? 'low' : 'high'}"><strong>${i + 1}. ${esc(a.question)}</strong><br><span class="small">Your answer: ${a.chosen < 0 ? '(no answer)' : esc(a.options[a.chosen])} · Correct: ${esc(a.options[a.correctIndex])}</span></div>`).join('');
       });
       $('#back', el).addEventListener('click', showSetup);
     };
