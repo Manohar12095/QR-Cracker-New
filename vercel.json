@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "installCommand": "echo \"No install needed: the app is static and its libraries are vendored\"",
+  "buildCommand": "echo \"No build needed: the app is static\"",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/(.*)",
