@@ -1,0 +1,52 @@
+# Changelog
+
+## 4.0.0: public static edition
+
+This edition replaces the earlier Flask application. The earlier code remains in the repository history
+(last commit on `feature/full-platform` was `c03e8c1`).
+
+### Removed
+
+- Admin control center, owner login and the single-password gate.
+- Database integration (SQLite and the planned Supabase layer) and all server-side storage.
+- User tracking, sign-in, accounts and e-mail notifications.
+- Dynamic QR codes, because editing a printed code needs server storage.
+- The leaderboard, because it needs a server.
+- Server-side bulk import (replaced by in-browser bulk tools).
+- The Antigravity and Supabase handoff prompt for this edition: it is superseded, because the new edition needs no backend.
+  A backend would be a separate project if accounts or cloud sync are wanted later.
+
+### Added
+
+- 3D: a QR-code hero built from glass cubes that morphs between codes; a 3D QR card; extruded 3D barcode bars;
+  rotor diagrams for shift ciphers; a shader starfield; all paused when off-screen or when motion is reduced.
+- Three themes (Prism, Aurora, Paper) with a shared token system.
+- Floating dock, command palette (Ctrl+K), keyboard shortcuts, installable app with offline support.
+- QR: 21 content types, six style presets, logos, frames and labels, test scan, readability advice, 3D preview, PNG/JPG/SVG/PDF export.
+- Barcodes: 14 formats with check digits and validation, label sizes, PDF and 300-dpi PNG labels, saved products with stock.
+- Scanners for QR and barcodes from camera, image or paste; a link inspector that never opens links.
+- Bulk QR and bulk barcodes: CSV to ZIP with a report and optional label sheet PDF.
+- Cipher Lab: 13 encodings, 13 classical ciphers with worked examples, weaknesses and step notes; modern cryptography in the
+  browser (hashes, HMAC, PBKDF2, Argon2id, AES-GCM, ChaCha20-Poly1305, RSA-OAEP, RSA-PSS); pattern detector; script matrix.
+- Learning Centre: 19 lessons, live demos, exercises, bookmarks and progress.
+- Quiz: practice, timed mode, daily challenge, XP and levels, streaks, 11 achievements, generated puzzles.
+- Tools: password generator, file hashes, base converter, text statistics.
+- Settings: theme, motion, particles, on-device history, download and erase of local data.
+- Tests: 58 engine tests (Node) and browser suites for smoke, features and accessibility.
+
+### Fixed during testing
+
+- Route loaders returned the wrong shape, so no page rendered at first.
+- The barcode scanner did not verify check digits because ZXing format names use underscores.
+- The bulk barcode tool ignored the default format when no format column was chosen.
+- Progress updates in the bulk tools could fail after navigating away.
+- The page container showed a focus ring around the whole page.
+- Icons had no default size, which made some controls oversized.
+- A dock button and the settings link had no icons.
+- The barcode message did not show the encoded value.
+- Quiz: removed a leftover timer that would have marked every question wrong 0.9 seconds after it appeared.
+
+### Changed
+
+- The default QR content type shows a sample address on first load.
+- The quiz timer and answers run entirely in the browser; results are stored only on the device.

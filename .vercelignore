@@ -1,0 +1,10 @@
+# Files that do not need to be on the deployed site.
+tests/
+docs/
+scripts/
+node_modules/
+.vercel/
+__pycache__/
+*.pyc
+*.zip
+*.log

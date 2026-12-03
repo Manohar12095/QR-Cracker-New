@@ -1,0 +1,743 @@
+{
+ "categories": [
+  {
+   "id": "encoding-identification",
+   "title": "Encoding identification",
+   "description": "Recognise Base64, hex, binary and friends from the way they look."
+  },
+  {
+   "id": "cipher-identification",
+   "title": "Cipher identification",
+   "description": "Name the cipher from how it works."
+  },
+  {
+   "id": "decode-message",
+   "title": "Decode the message",
+   "description": "Crack a freshly generated secret message."
+  },
+  {
+   "id": "select-key",
+   "title": "Select the correct key",
+   "description": "Work out or choose the right key."
+  },
+  {
+   "id": "encryption-basics",
+   "title": "Encryption basics",
+   "description": "Keys, modes, nonces and authenticated encryption."
+  },
+  {
+   "id": "hashing",
+   "title": "Hashing knowledge",
+   "description": "One-way functions, salts and password storage."
+  },
+  {
+   "id": "terminology",
+   "title": "Cryptography terminology",
+   "description": "The words every security person uses."
+  },
+  {
+   "id": "security-awareness",
+   "title": "Security awareness",
+   "description": "Everyday habits that keep you safe online."
+  }
+ ],
+ "questions": [
+  {
+   "category": "encryption-basics",
+   "difficulty": "beginner",
+   "question": "Which of these is a symmetric cipher?",
+   "options": [
+    "AES",
+    "RSA",
+    "ECDSA",
+    "Diffie–Hellman"
+   ],
+   "correct": 0,
+   "explanation": "AES uses one shared key for both encryption and decryption. RSA and Diffie–Hellman are asymmetric; ECDSA is a signature scheme."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "beginner",
+   "question": "In symmetric encryption, how many keys are used?",
+   "options": [
+    "One shared key",
+    "Two keys: public and private",
+    "No key at all",
+    "One key per letter"
+   ],
+   "correct": 0,
+   "explanation": "Symmetric means the same secret key encrypts and decrypts."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "beginner",
+   "question": "What is ciphertext?",
+   "options": [
+    "The scrambled output of encryption",
+    "The original readable message",
+    "The secret key",
+    "A kind of password manager"
+   ],
+   "correct": 0,
+   "explanation": "Plaintext goes in, ciphertext comes out."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "intermediate",
+   "question": "Why must an AES-GCM nonce never be reused with the same key?",
+   "options": [
+    "It breaks both confidentiality and authenticity",
+    "It makes encryption slower",
+    "It only wastes memory",
+    "Nothing happens; nonces are optional"
+   ],
+   "correct": 0,
+   "explanation": "Nonce reuse in GCM can leak plaintext relationships and let attackers forge messages."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "intermediate",
+   "question": "Which block-cipher mode leaks patterns because identical plaintext blocks give identical ciphertext blocks?",
+   "options": [
+    "ECB",
+    "GCM",
+    "CTR",
+    "CBC"
+   ],
+   "correct": 0,
+   "explanation": "ECB encrypts every block independently — the infamous ECB penguin image stays recognisable."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "advanced",
+   "question": "What does authenticated encryption add on top of confidentiality?",
+   "options": [
+    "Detection of any tampering with the ciphertext",
+    "Faster encryption",
+    "Longer keys",
+    "Compression"
+   ],
+   "correct": 0,
+   "explanation": "AEAD modes such as GCM and ChaCha20-Poly1305 produce a tag that fails verification if the data was modified."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "advanced",
+   "question": "How should you encrypt a 50 MB file for someone using their RSA public key?",
+   "options": [
+    "Hybrid: encrypt with a random AES key, then encrypt that key with RSA",
+    "Encrypt the whole file directly with RSA",
+    "Hash the file with RSA",
+    "Send it as Base64"
+   ],
+   "correct": 0,
+   "explanation": "RSA only handles messages smaller than its key; real systems wrap a symmetric key."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "expert",
+   "question": "What is the main danger of unauthenticated CBC encryption?",
+   "options": [
+    "Attackers can modify ciphertext or mount padding-oracle attacks",
+    "It cannot encrypt long messages",
+    "It needs a 4096-bit key",
+    "It always repeats ciphertext blocks"
+   ],
+   "correct": 0,
+   "explanation": "Without a MAC/AEAD, ciphertext can be altered in controlled ways and error messages can leak plaintext (padding oracle)."
+  },
+  {
+   "category": "encryption-basics",
+   "difficulty": "expert",
+   "question": "What is the purpose of the PBKDF2 / Argon2id step before AES when you encrypt with a password?",
+   "options": [
+    "Turn a low-entropy password into a strong key and slow brute force",
+    "Compress the message",
+    "Generate the nonce",
+    "Encode the output as Base64"
+   ],
+   "correct": 0,
+   "explanation": "Key-derivation functions stretch a password into a key and make every guess expensive."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "beginner",
+   "question": "Can a SHA-256 hash be 'decrypted' back to the original text?",
+   "options": [
+    "No — hashing is one-way",
+    "Yes, with the right key",
+    "Yes, with a public key",
+    "Only if it is short"
+   ],
+   "correct": 0,
+   "explanation": "A hash has no key and no reverse function; attackers can only guess inputs and compare."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "beginner",
+   "question": "How long is a SHA-256 digest?",
+   "options": [
+    "256 bits",
+    "128 bits",
+    "512 bits",
+    "It depends on the input size"
+   ],
+   "correct": 0,
+   "explanation": "SHA-256 always produces 256 bits (64 hex characters), whatever the input size."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "beginner",
+   "question": "If you change one character of the input, the hash…",
+   "options": [
+    "changes completely",
+    "changes by one character",
+    "stays the same",
+    "becomes shorter"
+   ],
+   "correct": 0,
+   "explanation": "That is the avalanche effect."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "intermediate",
+   "question": "Why add a unique random salt before hashing a password?",
+   "options": [
+    "Identical passwords get different hashes and rainbow tables stop working",
+    "It makes the hash reversible",
+    "It shortens the hash",
+    "It encrypts the password"
+   ],
+   "correct": 0,
+   "explanation": "Salts defeat precomputed tables and hide duplicate passwords."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "intermediate",
+   "question": "Which is designed for storing passwords?",
+   "options": [
+    "Argon2id",
+    "SHA-256",
+    "MD5",
+    "CRC32"
+   ],
+   "correct": 0,
+   "explanation": "Argon2id is deliberately slow and memory-hard; plain SHA-256, MD5 and CRC32 are far too fast."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "advanced",
+   "question": "What is a hash collision?",
+   "options": [
+    "Two different inputs that produce the same hash",
+    "A hash that is too long",
+    "A hash that was salted twice",
+    "A hash computed on two computers"
+   ],
+   "correct": 0,
+   "explanation": "Collision resistance means finding such a pair should be infeasible; MD5 and SHA-1 have broken collision resistance."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "advanced",
+   "question": "HMAC is used to…",
+   "options": [
+    "Authenticate a message using a secret key",
+    "Compress files",
+    "Encrypt files",
+    "Generate prime numbers"
+   ],
+   "correct": 0,
+   "explanation": "HMAC mixes a secret key into a hash so only key holders can create or verify the tag."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "expert",
+   "question": "Why is SHA-256(secret || message) a poor MAC, and what fixes it?",
+   "options": [
+    "Length-extension attacks; use HMAC",
+    "It is too slow; use MD5",
+    "It is too long; use CRC",
+    "Nothing is wrong with it"
+   ],
+   "correct": 0,
+   "explanation": "Merkle–Damgård hashes allow an attacker to extend a known hash without knowing the secret. HMAC's nested construction prevents this."
+  },
+  {
+   "category": "hashing",
+   "difficulty": "expert",
+   "question": "Argon2id is described as 'memory-hard'. Why does that matter?",
+   "options": [
+    "It makes GPU/ASIC cracking far more expensive",
+    "It stores the hash in RAM only",
+    "It makes the hash reversible",
+    "It needs a hardware token"
+   ],
+   "correct": 0,
+   "explanation": "Large memory requirements limit how many guesses attackers can run in parallel on cheap hardware."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "beginner",
+   "question": "What is plaintext?",
+   "options": [
+    "The readable, unencrypted message",
+    "The encrypted message",
+    "The secret key",
+    "A random number"
+   ],
+   "correct": 0,
+   "explanation": "Plaintext is the original readable data."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "beginner",
+   "question": "What is a key in cryptography?",
+   "options": [
+    "A secret value that controls encryption and decryption",
+    "The name of the algorithm",
+    "A type of hash",
+    "A Wi-Fi password"
+   ],
+   "correct": 0,
+   "explanation": "The key is the secret input; the algorithm itself can be public."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "beginner",
+   "question": "What does 'brute force' mean?",
+   "options": [
+    "Trying every possible key",
+    "Breaking a computer screen",
+    "Using a very long key",
+    "Encoding in binary"
+   ],
+   "correct": 0,
+   "explanation": "Brute force exhaustively tests keys until one works."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "intermediate",
+   "question": "What does Kerckhoffs's principle say?",
+   "options": [
+    "Security should depend only on the secrecy of the key",
+    "Algorithms must be kept secret",
+    "Longer messages are safer",
+    "Every cipher needs a salt"
+   ],
+   "correct": 0,
+   "explanation": "A system should remain secure even if everything except the key is public."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "intermediate",
+   "question": "What is a nonce?",
+   "options": [
+    "A number used once per key to make encryption unique",
+    "A type of hash",
+    "A public key",
+    "A password hint"
+   ],
+   "correct": 0,
+   "explanation": "Nonces (or IVs) ensure the same plaintext encrypts differently each time."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "advanced",
+   "question": "What is cryptanalysis?",
+   "options": [
+    "Studying ciphers to break them without the key",
+    "Designing new keys",
+    "Compressing ciphertext",
+    "Backing up keys"
+   ],
+   "correct": 0,
+   "explanation": "It is the science of breaking cryptographic systems."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "advanced",
+   "question": "What does 'forward secrecy' mean?",
+   "options": [
+    "Past sessions stay safe even if a long-term key is later stolen",
+    "Messages are forwarded automatically",
+    "Keys never expire",
+    "Only the sender can decrypt"
+   ],
+   "correct": 0,
+   "explanation": "Ephemeral session keys mean recorded traffic cannot be decrypted later."
+  },
+  {
+   "category": "terminology",
+   "difficulty": "expert",
+   "question": "What is 'entropy' in the context of keys and passwords?",
+   "options": [
+    "A measure of unpredictability",
+    "The length of the ciphertext",
+    "The speed of an algorithm",
+    "The number of rounds in AES"
+   ],
+   "correct": 0,
+   "explanation": "More entropy means an attacker has more possibilities to guess."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "beginner",
+   "question": "You find a QR code sticker on a parking meter that asks you to pay via a website. What is the safest move?",
+   "options": [
+    "Check the URL carefully or use the official app instead",
+    "Scan and pay immediately",
+    "Share the code with friends",
+    "Ignore the URL, only the logo matters"
+   ],
+   "correct": 0,
+   "explanation": "Fake QR stickers ('quishing') are a common scam — verify where the code leads before entering payment details."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "beginner",
+   "question": "Does the HTTPS padlock mean a website is safe and honest?",
+   "options": [
+    "No — it only means the connection is encrypted",
+    "Yes, always",
+    "Yes, if it is green",
+    "Only on mobile"
+   ],
+   "correct": 0,
+   "explanation": "Phishing sites can use valid HTTPS certificates too."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "beginner",
+   "question": "What is the best way to manage many strong passwords?",
+   "options": [
+    "A reputable password manager",
+    "Reuse one strong password",
+    "Write them in a public note",
+    "Use your birthday"
+   ],
+   "correct": 0,
+   "explanation": "Unique passwords per site, stored in a password manager, limit the damage of any breach."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "intermediate",
+   "question": "Why is multi-factor authentication valuable?",
+   "options": [
+    "A stolen password alone is not enough to log in",
+    "It makes passwords unnecessary forever",
+    "It encrypts your emails",
+    "It speeds up login"
+   ],
+   "correct": 0,
+   "explanation": "A second factor blocks most account-takeover attempts."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "intermediate",
+   "question": "A short link (like bit.ly/…) arrives in a message. What is a good habit?",
+   "options": [
+    "Preview the destination before opening it",
+    "Always open it",
+    "Forward it first",
+    "Trust it if a friend sent it"
+   ],
+   "correct": 0,
+   "explanation": "Short links hide the real destination; previewing helps spot phishing."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "advanced",
+   "question": "Which describes social engineering?",
+   "options": [
+    "Manipulating people into revealing information or access",
+    "Attacking a server with malware only",
+    "Encrypting social media posts",
+    "A kind of firewall"
+   ],
+   "correct": 0,
+   "explanation": "Attackers exploit trust and urgency rather than technical flaws."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "advanced",
+   "question": "On public Wi-Fi, what protects your traffic best?",
+   "options": [
+    "HTTPS plus a trusted VPN when needed",
+    "Turning brightness down",
+    "Using a short password",
+    "Nothing; public Wi-Fi is always safe"
+   ],
+   "correct": 0,
+   "explanation": "Encrypted connections stop other users on the network from reading your traffic."
+  },
+  {
+   "category": "security-awareness",
+   "difficulty": "expert",
+   "question": "A site offers 'login with a passkey'. Why is this more phishing-resistant than a password?",
+   "options": [
+    "The credential only works for the real domain and no secret is typed",
+    "Passkeys are longer passwords",
+    "Passkeys are shared with the site",
+    "Passkeys disable HTTPS"
+   ],
+   "correct": 0,
+   "explanation": "WebAuthn signs a challenge bound to the site's origin, so a look-alike site cannot reuse it."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "beginner",
+   "question": "Which cipher mirrors the alphabet, swapping A↔Z, B↔Y and so on?",
+   "options": [
+    "Atbash",
+    "Vigenère",
+    "Rail Fence",
+    "Playfair"
+   ],
+   "correct": 0,
+   "explanation": "Atbash reverses the alphabet."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "beginner",
+   "question": "Applying ROT13 twice to a message gives…",
+   "options": [
+    "the original message",
+    "ROT26 ciphertext",
+    "random letters",
+    "an error"
+   ],
+   "correct": 0,
+   "explanation": "13 + 13 = 26, a full turn of the alphabet."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "intermediate",
+   "question": "Which cipher uses a keyword to apply a different Caesar shift to each letter?",
+   "options": [
+    "Vigenère",
+    "Atbash",
+    "ROT13",
+    "Scytale"
+   ],
+   "correct": 0,
+   "explanation": "The keyword letters give shifts of 0–25, repeating along the text."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "intermediate",
+   "question": "Which of these is a transposition cipher?",
+   "options": [
+    "Rail Fence",
+    "Caesar",
+    "Atbash",
+    "Affine"
+   ],
+   "correct": 0,
+   "explanation": "Rail fence rearranges letters without changing them."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "advanced",
+   "question": "Playfair encrypts…",
+   "options": [
+    "pairs of letters using a 5×5 square",
+    "single letters with a shift",
+    "whole words",
+    "bits with XOR"
+   ],
+   "correct": 0,
+   "explanation": "It is a digraph cipher built on a keyed 5×5 grid."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "advanced",
+   "question": "Which cipher uses matrix multiplication modulo 26?",
+   "options": [
+    "Hill",
+    "Playfair",
+    "Scytale",
+    "Beaufort"
+   ],
+   "correct": 0,
+   "explanation": "The Hill cipher multiplies blocks of letters by a key matrix."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "expert",
+   "question": "A ciphertext has normal English letter frequencies (E most common) but is unreadable. Which family is most likely?",
+   "options": [
+    "Transposition",
+    "Monoalphabetic substitution",
+    "Vigenère",
+    "One-time pad"
+   ],
+   "correct": 0,
+   "explanation": "Letters were only rearranged, so frequencies stay unchanged."
+  },
+  {
+   "category": "cipher-identification",
+   "difficulty": "expert",
+   "question": "Which cipher family is weakest against frequency analysis?",
+   "options": [
+    "Monoalphabetic substitution",
+    "AES-GCM",
+    "One-time pad",
+    "ChaCha20"
+   ],
+   "correct": 0,
+   "explanation": "Each plaintext letter always maps to the same ciphertext letter."
+  },
+  {
+   "category": "select-key",
+   "difficulty": "beginner",
+   "question": "In a Caesar cipher, A becomes D. What is the key (shift)?",
+   "options": [
+    "3",
+    "4",
+    "1",
+    "23"
+   ],
+   "correct": 0,
+   "explanation": "A→B is 1, C is 2, D is 3."
+  },
+  {
+   "category": "select-key",
+   "difficulty": "intermediate",
+   "question": "For an Affine cipher mod 26, which value of 'a' is NOT allowed?",
+   "options": [
+    "13",
+    "7",
+    "5",
+    "11"
+   ],
+   "correct": 0,
+   "explanation": "'a' must share no factor with 26; 13 divides 26, so it cannot be inverted."
+  },
+  {
+   "category": "select-key",
+   "difficulty": "intermediate",
+   "question": "Which key decrypts a message that was encrypted with someone's RSA public key?",
+   "options": [
+    "Their private key",
+    "The same public key",
+    "Any other public key",
+    "The hash of the message"
+   ],
+   "correct": 0,
+   "explanation": "Only the matching private key can decrypt."
+  },
+  {
+   "category": "select-key",
+   "difficulty": "advanced",
+   "question": "Which AES key length is valid?",
+   "options": [
+    "256 bits",
+    "100 bits",
+    "300 bits",
+    "64 bits"
+   ],
+   "correct": 0,
+   "explanation": "AES supports 128-, 192- and 256-bit keys."
+  },
+  {
+   "category": "select-key",
+   "difficulty": "advanced",
+   "question": "A Hill-cipher key matrix can be used only if its determinant mod 26 is…",
+   "options": [
+    "coprime with 26",
+    "even",
+    "zero",
+    "exactly 26"
+   ],
+   "correct": 0,
+   "explanation": "An inverse mod 26 exists only when gcd(det, 26) = 1."
+  },
+  {
+   "category": "select-key",
+   "difficulty": "expert",
+   "question": "To verify an RSA-PSS signature you need…",
+   "options": [
+    "the signer's public key",
+    "the signer's private key",
+    "a shared secret",
+    "a nonce only"
+   ],
+   "correct": 0,
+   "explanation": "Anyone with the public key can verify; only the private key can sign."
+  }
+ ],
+ "generators": [
+  "encoding-identification",
+  "decode-message",
+  "select-key"
+ ],
+ "achievements": [
+  {
+   "id": "first-quiz",
+   "title": "First Steps",
+   "description": "Finish your first quiz.",
+   "icon": "🎯"
+  },
+  {
+   "id": "perfect-score",
+   "title": "Flawless",
+   "description": "Answer every question of a quiz correctly.",
+   "icon": "💯"
+  },
+  {
+   "id": "streak-3",
+   "title": "On a Roll",
+   "description": "Take a quiz 3 days in a row.",
+   "icon": "🔥"
+  },
+  {
+   "id": "streak-7",
+   "title": "Unstoppable",
+   "description": "Take a quiz 7 days in a row.",
+   "icon": "⚡"
+  },
+  {
+   "id": "daily-hero",
+   "title": "Daily Hero",
+   "description": "Complete a Daily Challenge.",
+   "icon": "📅"
+  },
+  {
+   "id": "speed-demon",
+   "title": "Speed Demon",
+   "description": "Get a perfect score in a timed challenge.",
+   "icon": "⏱️"
+  },
+  {
+   "id": "explorer",
+   "title": "Explorer",
+   "description": "Answer questions from every quiz category.",
+   "icon": "🧭"
+  },
+  {
+   "id": "xp-500",
+   "title": "Cipher Adept",
+   "description": "Earn 500 XP.",
+   "icon": "🏅"
+  },
+  {
+   "id": "lesson-first",
+   "title": "Student",
+   "description": "Complete your first lesson.",
+   "icon": "📘"
+  },
+  {
+   "id": "lessons-beginner",
+   "title": "Foundations",
+   "description": "Complete every Beginner lesson.",
+   "icon": "🧱"
+  },
+  {
+   "id": "lessons-all",
+   "title": "Cryptographer",
+   "description": "Complete every lesson.",
+   "icon": "🎓"
+  }
+ ]
+}

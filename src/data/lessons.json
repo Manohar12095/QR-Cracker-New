@@ -1,0 +1,344 @@
+[
+ {
+  "slug": "intro-to-cryptography",
+  "level": "beginner",
+  "title": "Introduction to cryptography",
+  "minutes": 6,
+  "summary": "What cryptography protects, the vocabulary you need, and the one rule every designer follows.",
+  "body": "Cryptography is the science of protecting information so that only the right people can read it, trust it, or prove who sent it. It sits underneath HTTPS, WhatsApp, UPI payments, passwords and software updates.\n\n## The four goals\n- **Confidentiality** — only the intended reader can read the message.\n- **Integrity** — the message was not changed on the way.\n- **Authenticity** — you know who really sent it.\n- **Non-repudiation** — the sender cannot later deny sending it.\n\n## Vocabulary\n- **Plaintext** is the readable message; **ciphertext** is the scrambled result.\n- An **algorithm** (cipher) is the method; a **key** is the secret input that controls it.\n- **Encrypting** turns plaintext into ciphertext; **decrypting** reverses it with the key.\n- **Cryptanalysis** is the art of breaking ciphers without the key.\n\n## Kerckhoffs's principle\nA system should stay secure even if everything about it is public except the key. That is why we trust published algorithms like AES that thousands of experts have attacked, and distrust \"secret\" home-made ciphers.\n\n## A very short history\n- ~50 BC — Caesar shifts letters by three.\n- 1500s — Vigenère adds a keyword.\n- 1940s — the Enigma machine, broken at Bletchley Park.\n- 1970s — DES, then public-key cryptography (Diffie–Hellman, RSA).\n- 2001 — AES becomes the standard; today we also use elliptic curves and are preparing for quantum computers.\n\n[[try:/cipher/classical|Try a classical cipher]]",
+  "exercises": [
+   {
+    "q": "Which goal does a digital signature mainly serve?",
+    "a": "Authenticity (and integrity / non-repudiation): it proves who wrote the message and that it was not altered."
+   },
+   {
+    "q": "According to Kerckhoffs's principle, what must remain secret?",
+    "a": "Only the key — the algorithm can be public."
+   }
+  ]
+ },
+ {
+  "slug": "encoding-vs-encryption",
+  "level": "beginner",
+  "title": "Encoding vs encryption",
+  "minutes": 5,
+  "summary": "Why Base64 does not hide anything, and how encoding differs from encryption and hashing.",
+  "body": "People often say \"the password was encrypted\" when it was only **encoded**. The difference matters.\n\n## Three different tools\n- **Encoding** changes the *format* of data so systems can handle it (Base64, hex, URL encoding). There is **no key**; anyone can reverse it.\n- **Encryption** hides data using a **key**. Without the key the data stays unreadable.\n- **Hashing** produces a fixed-size fingerprint that **cannot be reversed**.\n\n## Try it yourself\nType a message below. The result looks like gibberish, yet decoding it needs no secret at all — which is exactly why encoding is not security.\n\n## Rule of thumb\nIf someone can undo it without knowing a secret, it is not protecting anything. Use encoding to *transport* data and encryption to *protect* it.",
+  "exercises": [
+   {
+    "q": "Is Base64 a form of encryption?",
+    "a": "No. It is an encoding with no key; anyone can decode it instantly."
+   },
+   {
+    "q": "Which of encoding, encryption and hashing is meant to be irreversible?",
+    "a": "Hashing."
+   }
+  ]
+ },
+ {
+  "slug": "binary-and-ascii",
+  "level": "beginner",
+  "title": "Binary, ASCII and Unicode",
+  "minutes": 6,
+  "summary": "How text becomes bytes: bits, ASCII codes and why other languages need UTF-8.",
+  "body": "Computers store everything as **bits** (0 or 1). Eight bits make a **byte**, which can hold a number from 0 to 255.\n\n## ASCII\nASCII assigns a number to 128 characters. For example **A = 65**, **a = 97**, **0 = 48**. In binary, A is `01000001`.\n\n## Unicode and UTF-8\nASCII has no room for Tamil, Hindi, Chinese or emoji. **Unicode** gives every character a code point (அ is U+0B85) and **UTF-8** stores code points as 1 to 4 bytes. English letters still use 1 byte; Tamil letters use 3.\n\n```\nA      -> 65  -> 01000001\né      -> C3 A9            (2 bytes)\nஅ      -> E0 AE 85         (3 bytes)\n```\n\nEvery encoding in the Cipher Lab goes through UTF-8, which is why they work for every language.",
+  "exercises": [
+   {
+    "q": "What is the decimal ASCII code for the letter A?",
+    "a": "65 (binary 01000001)."
+   },
+   {
+    "q": "Why does Tamil text produce more bytes than English text?",
+    "a": "UTF-8 uses 3 bytes for most Tamil characters but only 1 byte for English letters."
+   }
+  ]
+ },
+ {
+  "slug": "base64",
+  "level": "beginner",
+  "title": "Base64",
+  "minutes": 5,
+  "summary": "How three bytes become four safe characters, what the = padding means, and where it is used.",
+  "body": "Base64 lets binary data travel through systems that only handle text, such as email, JSON and URLs.\n\n## How it works\n1. Take 3 bytes (24 bits).\n2. Split them into four groups of 6 bits.\n3. Map each 6-bit value (0–63) to a character from `A–Z a–z 0–9 + /`.\n\nIf the input is not a multiple of 3 bytes, `=` padding is added. That is why you often see Base64 ending in `=` or `==`.\n\n## Where you meet it\n- Email attachments and data URLs (`data:image/png;base64,…`)\n- JSON Web Tokens and many API keys\n- Basic HTTP authentication headers (`Authorization: Basic …`) — which is **not** secure by itself.\n\nOutput is about 33% larger than the input. Remember: it is an encoding, not encryption.\n\n[[try:/cipher/encoding|Open the Encoding tool]]",
+  "exercises": [
+   {
+    "q": "Why does Base64 sometimes end with =?",
+    "a": "Padding: the input length was not a multiple of 3 bytes."
+   },
+   {
+    "q": "Roughly how much bigger is Base64 output than the input?",
+    "a": "About 33% larger (4 characters for every 3 bytes)."
+   }
+  ]
+ },
+ {
+  "slug": "caesar-cipher",
+  "level": "beginner",
+  "title": "The Caesar cipher",
+  "minutes": 6,
+  "summary": "Shift every letter by a fixed amount — and why 25 possible keys make it trivial to break.",
+  "body": "Julius Caesar reportedly shifted each letter three places: A→D, B→E, C→F. The **key** is the shift amount.\n\n## Example\n```\nshift 3:   H E L L O   ->   K H O O R\n```\nTo decrypt, shift back by the same amount. With wrap-around, X→A, Y→B, Z→C.\n\n## Why it is weak\nThere are only 25 useful keys. An attacker simply tries all of them (**brute force**) and reads the one that makes sense. The cipher also keeps letter frequencies unchanged, so even without brute force, the most common ciphertext letter is probably E.\n\n## Step by step\nFor letter L (position 11): (11 + 3) mod 26 = 14 → O.\n\n[[try:/cipher/classical|Open the Classical Ciphers tool]]",
+  "exercises": [
+   {
+    "q": "Encrypt CAT with a Caesar shift of 2.",
+    "a": "ECV"
+   },
+   {
+    "q": "How many keys must an attacker try to break a Caesar cipher?",
+    "a": "At most 25."
+   }
+  ]
+ },
+ {
+  "slug": "rot13",
+  "level": "beginner",
+  "title": "ROT13",
+  "minutes": 4,
+  "summary": "A Caesar cipher with shift 13 that undoes itself — useful for spoilers, useless for secrets.",
+  "body": "ROT13 is a Caesar cipher with a shift of **13**. Because the alphabet has 26 letters, shifting by 13 twice returns every letter to where it started. Encrypting and decrypting are the *same* operation.\n\n```\nHELLO  ->  URYYB  ->  HELLO\n```\n\n## Uses\nOnline forums use ROT13 to hide spoilers or punchlines so readers must choose to reveal them. There is no key, so it provides no security at all.\n\n## Neighbours\n**ROT47** does the same over all 94 printable ASCII characters, so digits and punctuation change too. **Atbash** mirrors the alphabet (A↔Z).",
+  "exercises": [
+   {
+    "q": "What is ROT13 of ROT13(\"hello\")?",
+    "a": "hello — applying it twice returns the original."
+   },
+   {
+    "q": "Why is ROT13 not suitable for protecting a password?",
+    "a": "It has no key; anyone can reverse it immediately."
+   }
+  ]
+ },
+ {
+  "slug": "vigenere-cipher",
+  "level": "intermediate",
+  "title": "The Vigenère cipher",
+  "minutes": 8,
+  "summary": "A keyword gives every letter its own shift — and how Kasiski found its weakness.",
+  "body": "Vigenère uses a **keyword**. Each letter of the keyword gives a Caesar shift (A=0, B=1 … Z=25), and the keyword repeats along the message.\n\n```\nplaintext  A T T A C K A T D A W N\nkey        L E M O N L E M O N L E\nciphertext L X F O P V E F R N H R\n```\n\nFor the first letter: A (0) + L (11) = 11 → L.\n\n## Why it was called \"le chiffre indéchiffrable\"\nFrequencies are flattened because the same plaintext letter becomes different ciphertext letters.\n\n## How it was broken\nIn 1863 Kasiski noticed that repeated plaintext fragments encrypted under the same part of the key produce repeated ciphertext. The **distances between repeats** are multiples of the key length. Once the length is known, each column is just a Caesar cipher solved by frequency analysis. The **index of coincidence** gives a second way to estimate key length.\n\n[[try:/cipher/classical|Try Vigenère]] · [[try:/cipher/detector|Open the Pattern Detector]]",
+  "exercises": [
+   {
+    "q": "Encrypt AB with the key BA.",
+    "a": "BB — A+B(1)=B and B(1)+A(0)=B."
+   },
+   {
+    "q": "What do repeated sequences in Vigenère ciphertext reveal?",
+    "a": "The key length (distances between repeats are multiples of it)."
+   }
+  ]
+ },
+ {
+  "slug": "substitution-cipher",
+  "level": "intermediate",
+  "title": "Substitution ciphers",
+  "minutes": 7,
+  "summary": "Replace each letter with another using a secret alphabet — a huge key space that still falls to statistics.",
+  "body": "A **monoalphabetic substitution** replaces every letter with another according to a secret rearranged alphabet.\n\n```\nplain:   ABCDEFGHIJKLMNOPQRSTUVWXYZ\ncipher:  QWERTYUIOPASDFGHJKLZXCVBNM\nHELLO -> ITSSG\n```\n\n## Key space\nThere are 26! ≈ 4 × 10²⁶ possible keys — brute force is impossible by hand and slow even for computers.\n\n## And yet it is weak\nEvery plaintext letter always maps to the same ciphertext letter, so the **statistics of the language survive**. In English, E, T, A, O, I, N are the most common letters. An analyst counts ciphertext letters, matches the most frequent ones with E and T, then uses common words and patterns (\"THE\", double letters) to fill in the rest.\n\nLesson: a large key space is necessary but not sufficient.",
+  "exercises": [
+   {
+    "q": "Why does a huge key space not make a substitution cipher secure?",
+    "a": "Letter frequencies and word patterns leak through, so frequency analysis breaks it."
+   },
+   {
+    "q": "How many keys does a substitution cipher on 26 letters have?",
+    "a": "26! ≈ 4 × 10²⁶."
+   }
+  ]
+ },
+ {
+  "slug": "transposition-ciphers",
+  "level": "intermediate",
+  "title": "Transposition ciphers",
+  "minutes": 7,
+  "summary": "Instead of changing letters, rearrange them: rail fence, columnar transposition and the Spartan scytale.",
+  "body": "Substitution changes *which* letters appear. **Transposition** keeps the letters and changes their **order**.\n\n## Rail fence\nWrite the message in a zig-zag over several rails and read each rail in turn.\n```\nWEAREDISCOVERED   (3 rails)\nW . . . E . . . C . . . R . .\n. E . R . D . S . O . E . E .\n. . A . . . I . . . V . . . D\n-> WECRERDSOEEAIVD\n```\n\n## Columnar transposition\nWrite the text in rows under a keyword and read the columns in the alphabetical order of the keyword's letters.\n\n## Scytale\nSpartan generals wrapped a strip of leather around a rod; the message could only be read on a rod of the same thickness.\n\nBecause the letters never change, **letter frequencies stay exactly as in the language** — a clue that tells analysts to look for a transposition. These ciphers work on *any* script, including Tamil.",
+  "exercises": [
+   {
+    "q": "What gives away a transposition cipher during analysis?",
+    "a": "The letter frequencies match normal language, because no letter was replaced."
+   },
+   {
+    "q": "Does rail fence work on Tamil text?",
+    "a": "Yes — it only rearranges characters, so any script works."
+   }
+  ]
+ },
+ {
+  "slug": "frequency-analysis",
+  "level": "intermediate",
+  "title": "Frequency analysis",
+  "minutes": 7,
+  "summary": "Count the letters and read the secret: the technique that broke a thousand years of ciphers.",
+  "body": "Around 850 AD the Arab scholar **Al-Kindi** described how to break ciphers by counting letters. Languages are predictable: in English, **E** is about 12.7% of letters, then **T, A, O, I, N, S, H, R**.\n\n## Method for a simple substitution\n1. Count how often each ciphertext letter appears.\n2. Match the most frequent one with E, the next with T, and so on.\n3. Test guesses against common words (THE, AND) and double letters (LL, EE).\n4. Refine until the text reads naturally.\n\n## Index of coincidence\nThe chance that two random letters from the text are equal. English ≈ **0.067**, random letters ≈ **0.038**. A value near English suggests a monoalphabetic cipher; a value between the two suggests a polyalphabetic cipher such as Vigenère.\n\n## Limits\nIt needs enough text (50+ letters), and it fails against modern ciphers whose output looks uniformly random.\n\n[[try:/cipher/detector|Analyse some text in the Pattern Detector]]",
+  "exercises": [
+   {
+    "q": "Which letter is most common in English?",
+    "a": "E (about 12.7%)."
+   },
+   {
+    "q": "A ciphertext has an index of coincidence of about 0.066. What does that suggest?",
+    "a": "A monoalphabetic cipher (letters replaced one-to-one) or a transposition — the statistics still look like English."
+   }
+  ]
+ },
+ {
+  "slug": "hashing",
+  "level": "intermediate",
+  "title": "Hashing",
+  "minutes": 8,
+  "summary": "One-way fingerprints: properties, collisions, salting — and why hashes are not encryption.",
+  "body": "A **hash function** turns any input into a fixed-size fingerprint (SHA-256 → 256 bits).\n\n## Properties\n- **Deterministic** — same input, same hash.\n- **Fast to compute** but **infeasible to reverse**.\n- **Avalanche effect** — change one bit and about half of the output bits change.\n- **Collision resistant** — finding two inputs with the same hash is practically impossible.\n\n## Not encryption\nThere is no key and no way to \"decrypt\" a hash. \"Cracking\" a hash really means *guessing* inputs until one matches.\n\n## Uses\nFile integrity checks, digital signatures, Git commits, blockchains — and password storage, but only with the right tools:\n- Plain SHA-256 is too **fast** for passwords; attackers try billions per second.\n- Use a slow, salted, memory-hard function: **Argon2id** (or scrypt / bcrypt / PBKDF2).\n- A **salt** is random data stored with each hash so identical passwords get different hashes and rainbow tables are useless.\n\nMD5 and SHA-1 are broken — collisions have been demonstrated — and should not be used for security.\n\n[[try:/cipher/modern|Open the Modern Cryptography tools]]",
+  "exercises": [
+   {
+    "q": "Why is plain SHA-256 a poor choice for storing passwords?",
+    "a": "It is extremely fast, so attackers can test billions of guesses per second. Use Argon2id with a unique salt."
+   },
+   {
+    "q": "What does a salt prevent?",
+    "a": "Identical passwords sharing the same hash, and precomputed rainbow-table attacks."
+   }
+  ]
+ },
+ {
+  "slug": "symmetric-vs-asymmetric",
+  "level": "intermediate",
+  "title": "Symmetric vs asymmetric encryption",
+  "minutes": 7,
+  "summary": "One shared key or a key pair? The trade-off, and how hybrid encryption gets the best of both.",
+  "body": "## Symmetric encryption\nThe **same key** encrypts and decrypts (AES, ChaCha20). It is fast and great for large data. The problem: how do two people share the key safely in the first place — the **key distribution problem**.\n\n## Asymmetric (public-key) encryption\nEach person has a **key pair**: a public key to share and a private key to keep secret (RSA, elliptic curves). Anyone can encrypt to your public key; only your private key decrypts. It solves key distribution but is slow and limited to small messages.\n\n## Hybrid encryption — how real systems work\n1. Generate a random symmetric key.\n2. Encrypt the data with it (fast).\n3. Encrypt that small key with the recipient's public key.\n4. Send both.\n\nHTTPS, PGP and WhatsApp all follow this pattern.\n\n| | Symmetric | Asymmetric |\n|---|---|---|\n| Keys | one shared | public + private |\n| Speed | very fast | slow |\n| Good for | bulk data | key exchange, signatures |\n\n[[try:/cipher/encryption|Try both in Encryption & Decryption]]",
+  "exercises": [
+   {
+    "q": "What problem does public-key cryptography solve?",
+    "a": "Safely establishing secrets between people who have never met (key distribution)."
+   },
+   {
+    "q": "Why do systems use hybrid encryption?",
+    "a": "Asymmetric crypto is slow, so it protects a small symmetric key which then encrypts the bulk data quickly."
+   }
+  ]
+ },
+ {
+  "slug": "aes",
+  "level": "advanced",
+  "title": "AES and modes of operation",
+  "minutes": 10,
+  "summary": "The world's standard block cipher, why ECB is dangerous, and why GCM nonces must never repeat.",
+  "body": "**AES** (Advanced Encryption Standard, 2001) encrypts 128-bit blocks with 128-, 192- or 256-bit keys through repeated rounds of substitution and mixing. No practical attack on full AES is known.\n\nA block cipher only handles one block; a **mode of operation** decides how to handle more.\n\n## Modes\n- **ECB** — every block encrypted independently, so identical plaintext blocks give identical ciphertext (the famous \"ECB penguin\"). **Never use it.**\n- **CBC** — chains blocks with an IV; needs separate integrity protection and is vulnerable to padding-oracle attacks if misused.\n- **CTR** — turns AES into a stream cipher; no integrity.\n- **GCM** — CTR plus an authentication tag: **authenticated encryption**. Any change to the ciphertext is detected.\n\n## Nonce rules for GCM\nEach encryption under one key needs a **unique nonce** (12 bytes). Reusing a nonce with the same key can reveal the XOR of plaintexts and lets attackers forge messages. Generate it randomly for every message.\n\n## Practical advice\nUse AES-256-GCM or ChaCha20-Poly1305 from a trusted library; derive keys from passwords with Argon2id/PBKDF2; never invent your own mode.\n\n[[try:/cipher/encryption|Encrypt something with AES-GCM]]",
+  "exercises": [
+   {
+    "q": "Why is ECB mode insecure?",
+    "a": "Identical plaintext blocks produce identical ciphertext blocks, leaking patterns."
+   },
+   {
+    "q": "What happens if you reuse a GCM nonce with the same key?",
+    "a": "Confidentiality and authenticity both break — attackers can learn plaintext relationships and forge messages."
+   }
+  ]
+ },
+ {
+  "slug": "rsa",
+  "level": "advanced",
+  "title": "RSA",
+  "minutes": 10,
+  "summary": "Public-key encryption from large primes — worked example with small numbers, padding and key sizes.",
+  "body": "**RSA** (1977) relies on the fact that multiplying two large primes is easy, but factoring the product is hard.\n\n## Key generation (tiny example)\n1. Pick primes **p = 61**, **q = 53**.\n2. n = p × q = **3233**.\n3. φ(n) = (p−1)(q−1) = 3120.\n4. Choose public exponent **e = 17** (coprime with 3120).\n5. Compute private exponent **d = 2753** so that e × d ≡ 1 (mod 3120).\n\nPublic key = (n, e); private key = (n, d).\n\n## Encrypt and decrypt\n```\nmessage m = 65\ncipher  c = 65^17 mod 3233 = 2790\ndecrypt   m = 2790^2753 mod 3233 = 65\n```\n\n## In real life\n- Keys are **2048 bits or more** (n has ~617 digits).\n- Never use \"textbook\" RSA: always use padding — **OAEP** for encryption, **PSS** for signatures — otherwise it is insecure.\n- RSA only encrypts messages smaller than the key, so it is used inside hybrid encryption.\n- A large enough quantum computer running Shor's algorithm would break RSA, which is why post-quantum algorithms are being deployed.\n\n[[try:/cipher/encryption|Generate an RSA key pair]]",
+  "exercises": [
+   {
+    "q": "In the example, which numbers form the public key?",
+    "a": "n = 3233 and e = 17."
+   },
+   {
+    "q": "Why must real RSA use OAEP padding?",
+    "a": "Textbook RSA is deterministic and malleable; OAEP adds randomness and structure so it is secure."
+   }
+  ]
+ },
+ {
+  "slug": "digital-signatures",
+  "level": "advanced",
+  "title": "Digital signatures",
+  "minutes": 8,
+  "summary": "Prove who wrote a message and that it was not changed — hash, sign with the private key, verify with the public key.",
+  "body": "A digital signature is the reverse of public-key encryption: the **private key signs**, the **public key verifies**.\n\n## How signing works\n1. Hash the message (SHA-256).\n2. Sign the hash with the private key.\n3. Send the message and the signature.\n4. The receiver hashes the message and checks the signature with the sender's public key.\n\nIf a single character changes, verification fails.\n\n## What a signature gives you\n- **Integrity** — the message is unchanged.\n- **Authenticity** — it was produced by the private-key holder.\n- **Non-repudiation** — the signer cannot plausibly deny it.\n\n## Algorithms\nRSA-PSS, ECDSA and **Ed25519** are common. Signatures protect software updates, TLS certificates, e-signatures and Git tags.\n\nA signature does **not** hide the message — combine it with encryption if you need secrecy.\n\n[[try:/cipher/modern|Sign and verify in Modern Cryptography]]",
+  "exercises": [
+   {
+    "q": "Which key signs and which key verifies?",
+    "a": "The private key signs; the public key verifies."
+   },
+   {
+    "q": "Does a digital signature keep a message secret?",
+    "a": "No. It proves integrity and origin only; use encryption for confidentiality."
+   }
+  ]
+ },
+ {
+  "slug": "public-key-infrastructure",
+  "level": "advanced",
+  "title": "Public-key infrastructure and certificates",
+  "minutes": 8,
+  "summary": "How your browser knows a public key really belongs to the website: certificates, authorities and chains of trust.",
+  "body": "Public-key cryptography has a gap: how do you know a public key really belongs to bank.example and not to an attacker?\n\n## Certificates\nAn X.509 **certificate** binds a public key to an identity (a domain name) and is **digitally signed by a Certificate Authority (CA)**.\n\n## Chain of trust\n- Your device ships with a list of trusted **root CA** certificates.\n- Roots sign **intermediate CAs**, which sign website certificates.\n- The browser walks the chain, verifying each signature, until it reaches a trusted root.\n\n## Checks the browser makes\n- The domain name matches the certificate.\n- The certificate has not expired.\n- It has not been **revoked** (CRL / OCSP).\n- It appears in public **Certificate Transparency** logs.\n\n## Reality check\nThe padlock only means the connection to *that domain* is encrypted. A phishing site can have a perfectly valid certificate for its own look-alike domain. Free CAs such as Let's Encrypt made HTTPS universal, but they do not vouch for a site's honesty.",
+  "exercises": [
+   {
+    "q": "What does a certificate bind together?",
+    "a": "A public key and an identity (such as a domain name), signed by a CA."
+   },
+   {
+    "q": "Does the browser padlock prove a website is trustworthy?",
+    "a": "No — it only shows the connection is encrypted to that domain. Phishing sites can have valid certificates too."
+   }
+  ]
+ },
+ {
+  "slug": "key-exchange",
+  "level": "advanced",
+  "title": "Key exchange and forward secrecy",
+  "minutes": 9,
+  "summary": "Diffie–Hellman lets strangers agree on a secret over an open channel — with a worked example.",
+  "body": "In 1976 Diffie and Hellman showed that two people can agree on a shared secret while an eavesdropper watches everything they send.\n\n## Worked example (tiny numbers)\nPublic values: prime **p = 23**, generator **g = 5**.\n- Alice picks secret **a = 6** and sends A = 5⁶ mod 23 = **8**.\n- Bob picks secret **b = 15** and sends B = 5¹⁵ mod 23 = **19**.\n- Alice computes 19⁶ mod 23 = **2**.\n- Bob computes 8¹⁵ mod 23 = **2**.\n\nBoth now hold the secret **2**; an eavesdropper who saw 23, 5, 8 and 19 would have to solve the **discrete logarithm problem**, which is infeasible for large numbers.\n\n## In practice\n- Modern systems use **elliptic-curve** Diffie–Hellman (X25519).\n- **Ephemeral** keys, generated fresh per session, give **forward secrecy**: stealing a server's long-term key later cannot decrypt recorded old traffic.\n- Plain Diffie–Hellman has no authentication, so an attacker in the middle can run two exchanges (**man-in-the-middle**). TLS prevents this by signing the exchange with a certificate.",
+  "exercises": [
+   {
+    "q": "With p=23, g=5, a=6, B=19, what is Alice's shared secret?",
+    "a": "19⁶ mod 23 = 2."
+   },
+   {
+    "q": "What does forward secrecy protect against?",
+    "a": "Decryption of past recorded sessions if a long-term key is later compromised."
+   }
+  ]
+ },
+ {
+  "slug": "authentication",
+  "level": "advanced",
+  "title": "Authentication",
+  "minutes": 9,
+  "summary": "Passwords, hashes, MFA, one-time codes and passkeys: proving who you are without leaking secrets.",
+  "body": "Authentication answers \"who are you?\". Factors fall into three groups: **something you know** (password), **something you have** (phone, security key) and **something you are** (fingerprint).\n\n## Storing passwords\nNever store passwords or reversible encryptions of them. Store the output of **Argon2id** (or scrypt/bcrypt/PBKDF2) with a unique random salt. Even if the database leaks, each password must be attacked separately and slowly.\n\n## Multi-factor authentication\nAdding a second factor stops most account-takeover attacks. **TOTP** codes (authenticator apps) are HMAC-based: the server and your app share a secret and compute `HMAC(secret, time ÷ 30 s)`.\n\n## Passkeys (WebAuthn)\nYour device creates a **key pair** per site; the site stores only the public key. Login is a signature over a server challenge, so there is no password to phish or leak, and the credential only works on the real domain.\n\n## Sessions and tokens\nAfter login the server issues a random session token. Protect it: HTTPS only, `HttpOnly` and `Secure` cookies, expiry and rotation. Signed tokens (JWT) use HMAC or digital signatures to prevent tampering.\n\n[[try:/cipher/modern|See HMAC and Argon2id in action]]",
+  "exercises": [
+   {
+    "q": "Why do passkeys resist phishing?",
+    "a": "The private key never leaves the device and the signature is bound to the real site's domain, so a fake site gets nothing usable."
+   },
+   {
+    "q": "What should a server store instead of a user's password?",
+    "a": "A salted Argon2id (or similar slow) hash of it."
+   }
+  ]
+ },
+ {
+  "slug": "modern-security",
+  "level": "advanced",
+  "title": "Modern cryptographic security",
+  "minutes": 9,
+  "summary": "TLS 1.3, end-to-end encryption, the quantum threat and the mistakes that break real systems.",
+  "body": "## Where the pieces meet\n**TLS 1.3** (HTTPS) combines everything you have learned: an ephemeral elliptic-curve key exchange for forward secrecy, certificates and signatures for authentication, and AES-GCM or ChaCha20-Poly1305 for the data.\n\n**End-to-end encryption** (Signal, WhatsApp) means only the two endpoints hold the keys — even the service provider cannot read the messages.\n\n## The quantum threat\nA large quantum computer could break RSA and elliptic curves using Shor's algorithm. Symmetric ciphers and hashes are only weakened (doubling key sizes suffices). In 2024 NIST standardised post-quantum algorithms such as **ML-KEM (Kyber)** and **ML-DSA (Dilithium)**, and browsers already use hybrid key exchange. Attackers may record traffic today to decrypt later, so migration is already under way.\n\n## Mistakes that break real systems\n- Inventing your own algorithm or mode (\"rolling your own crypto\").\n- Reusing nonces / IVs.\n- Hard-coding keys in source code or apps.\n- Unauthenticated encryption (no integrity check).\n- Weak randomness (`Math.random()` instead of a cryptographic RNG).\n- Fast hashes for passwords.\n- Ignoring key management: rotation, storage, backup and revocation.\n\n## Checklist\nUse well-reviewed libraries, authenticated encryption, strong random keys, Argon2id for passwords, HTTPS everywhere — and treat keys as the real secret.",
+  "exercises": [
+   {
+    "q": "Which public-key algorithms does Shor's algorithm threaten?",
+    "a": "RSA, Diffie–Hellman and elliptic-curve cryptography."
+   },
+   {
+    "q": "Name two common implementation mistakes that break otherwise strong encryption.",
+    "a": "For example: reusing nonces, hard-coding keys, skipping authentication, or using weak random numbers."
+   }
+  ]
+ }
+]

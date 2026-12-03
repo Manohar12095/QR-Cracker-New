@@ -1,0 +1,30 @@
+{
+  "name": "qr-cracker-3d",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IN NET QR Cracker Lab 4.0: a public, client-side 3D web app for QR codes, barcodes, ciphers, learning and quizzes. No accounts, no database, no tracking.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test tests/engines/*.test.mjs",
+    "sw": "node scripts/build-sw.mjs",
+    "serve": "node scripts/py.mjs -m http.server 8080",
+    "e2e:smoke": "node scripts/py.mjs tests/e2e/smoke.py",
+    "e2e:features": "node scripts/py.mjs tests/e2e/features.py",
+    "e2e:a11y": "node scripts/py.mjs tests/e2e/a11y.py",
+    "e2e:responsive": "node scripts/py.mjs tests/e2e/responsive.py",
+    "e2e": "npm run e2e:smoke && npm run e2e:features && npm run e2e:a11y && npm run e2e:responsive"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "@fontsource/syne": "^5.0.0",
+    "@zxing/library": "^0.21.3",
+    "axe-core": "4.14.1",
+    "bwip-js": "4.11.4",
+    "jszip": "3.10.2",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^1.4.4",
+    "three": "0.160.0"
+  }
+}

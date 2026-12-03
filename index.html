@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IN NET QR Cracker Lab 4.0</title>
+  <meta name="description" content="Public, client-side QR, barcode, cipher, learning and quiz lab. No accounts, no database, no tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IN NET QR Cracker Lab 4.0">
+  <meta property="og:description" content="Public, client-side QR, barcode, cipher, learning and quiz lab. No accounts, no database, no tracking.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f3ea">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/views.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <canvas id="ambient" class="ambient" aria-hidden="true"></canvas>
+  <header class="dock" id="dock">
+    <a class="brand" href="#/" aria-label="QR Cracker 4.0 by IN NET CREATIONS, home">
+      <img class="brand-logo" src="assets/icons/logo.png" alt="">
+      <span class="brand-text">QR Cracker <small>4.0</small></span>
+    </a>
+    <nav class="dock-nav" id="nav" aria-label="Sections"></nav>
+    <div class="dock-tools">
+      <button class="dock-btn" id="palette-btn" type="button" aria-label="Search everything, Control K" title="Search (Ctrl+K)"></button>
+      <button class="dock-btn" id="theme-btn" type="button" aria-label="Change theme" title="Change theme"></button>
+      <a class="dock-btn" href="#/settings" aria-label="Settings" title="Settings"></a>
+    </div>
+  </header>
+  <main id="view" class="view" tabindex="-1"></main>
+  <footer class="foot">
+    <p>No accounts. No database. No tracking. Everything runs on your device, and the app works offline once loaded.</p>
+    <p><a href="#/about">Privacy and credits</a> · <a href="#/settings">Settings and your data</a></p>
+    <p class="foot-credit"><img class="foot-logo" src="assets/icons/logo.png" alt=""><span>Powered by <strong>IN NET CREATIONS</strong> · Created by <strong>Manohar_S</strong></span></p>
+  </footer>
+  <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Search everything">
+    <div class="palette-box">
+      <label class="sr-only" for="palette-input">Search</label>
+      <input id="palette-input" class="palette-input" type="search" placeholder="Search tools, lessons, quizzes, settings…" autocomplete="off">
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <p class="palette-hint">Enter to open · Esc to close · ↑ ↓ to move</p>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">IN NET QR Cracker Lab needs JavaScript to run.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

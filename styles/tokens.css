@@ -1,0 +1,106 @@
+/* Design tokens: three themes, one type scale, one motion scale. Every colour in the app comes from here. */
+@font-face { font-family: "Syne"; src: url("../assets/fonts/syne-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Syne"; src: url("../assets/fonts/syne-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --font-display: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+  --fs-sm: clamp(0.84rem, 0.82rem + 0.1vw, 0.92rem);
+  --fs-md: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
+  --fs-lg: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.4rem);
+  --fs-2xl: clamp(2.1rem, 1.4rem + 3.2vw, 4.3rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-8: 3rem; --space-10: 4rem;
+  --radius-sm: 10px; --radius: 16px; --radius-lg: 24px; --radius-xl: 32px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 160ms; --dur: 320ms; --dur-slow: 650ms;
+  --focus: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent);
+  color-scheme: dark;
+}
+
+/* Prism (default): obsidian glass with a spectral gradient */
+:root, :root[data-theme="prism"] {
+  --bg: #07060c;
+  --bg-2: #0e0c1a;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.075);
+  --surface-solid: #120f20;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f4f1ff;
+  --muted: #b9b4da;
+  --accent: #7cf6ff;
+  --accent-2: #b28bff;
+  --accent-3: #ff5fa2;
+  --accent-4: #ffd166;
+  --ok: #7dffb2;
+  --bad: #ff7b8a;
+  --grad: linear-gradient(115deg, #7cf6ff 0%, #b28bff 40%, #ff5fa2 72%, #ffd166 100%);
+  --grad-soft: linear-gradient(135deg, rgba(124, 246, 255, .18), rgba(178, 139, 255, .14) 45%, rgba(255, 95, 162, .12));
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  --on-accent: #07060c;
+  --glow: 0 0 40px rgba(124, 246, 255, .25);
+  --ambient-rgb: 124, 246, 255;
+}
+
+:root[data-theme="aurora"] {
+  --bg: #050a1c;
+  --bg-2: #0a1230;
+  --surface: rgba(140, 170, 255, 0.06);
+  --surface-2: rgba(140, 170, 255, 0.11);
+  --surface-solid: #0c1638;
+  --border: rgba(160, 190, 255, 0.14);
+  --border-strong: rgba(160, 190, 255, 0.28);
+  --text: #eef4ff;
+  --muted: #a9b8dd;
+  --accent: #5eead4;
+  --accent-2: #818cf8;
+  --accent-3: #f0abfc;
+  --accent-4: #fde68a;
+  --ok: #86efac;
+  --bad: #fda4af;
+  --grad: linear-gradient(115deg, #5eead4 0%, #818cf8 50%, #f0abfc 100%);
+  --grad-soft: linear-gradient(135deg, rgba(94, 234, 212, .16), rgba(129, 140, 248, .14) 50%, rgba(240, 171, 252, .1));
+  --shadow: 0 30px 80px rgba(2, 6, 23, 0.6);
+  --on-accent: #050a1c;
+  --glow: 0 0 40px rgba(94, 234, 212, .22);
+  --ambient-rgb: 94, 234, 212;
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f6f3ea;
+  --bg-2: #efeadb;
+  --surface: rgba(20, 20, 40, 0.035);
+  --surface-2: rgba(20, 20, 40, 0.06);
+  --surface-solid: #fffdf7;
+  --border: rgba(30, 28, 50, 0.14);
+  --border-strong: rgba(30, 28, 50, 0.3);
+  --text: #1b1a22;
+  --muted: #55526a;
+  --accent: #0f766e;
+  --accent-2: #4338ca;
+  --accent-3: #be185d;
+  --accent-4: #b45309;
+  --ok: #047857;
+  --bad: #b91c1c;
+  --grad: linear-gradient(115deg, #0f766e 0%, #4338ca 50%, #be185d 100%);
+  --grad-soft: linear-gradient(135deg, rgba(15, 118, 110, .12), rgba(67, 56, 202, .1) 50%, rgba(190, 24, 93, .08));
+  --shadow: 0 24px 60px rgba(60, 50, 20, 0.14);
+  --on-accent: #ffffff;
+  --glow: 0 0 30px rgba(15, 118, 110, .15);
+  --ambient-rgb: 15, 118, 110;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 1ms; --dur: 1ms; --dur-slow: 1ms; }
+}
