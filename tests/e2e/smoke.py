@@ -43,12 +43,27 @@ with sync_playwright() as p:
     check("theme attribute is set", page.evaluate("document.documentElement.dataset.theme") == "paper")
     check("brand logo loads", page.evaluate("(() => { const i = document.querySelector('.brand-logo'); return !!i && i.complete && i.naturalWidth > 0; })()"))
     check("footer credits are shown", "IN NET CREATIONS" in page.inner_text("footer") and "Manohar_S" in page.inner_text("footer"))
+    check("dock is pinned to the bottom", page.evaluate("(() => { const d = document.querySelector('.dock').getBoundingClientRect(); return d.top > innerHeight * 0.5 && d.bottom <= innerHeight + 1; })()"))
+    page.evaluate("document.querySelector('[data-skip]').click()")
+    page.wait_for_timeout(250)
+    check("skip link focuses content without changing the route", page.evaluate("location.hash !== '#view' && document.activeElement && document.activeElement.id === 'view'"))
 
     for r in ROUTES:
         page.goto(U + r, wait_until="networkidle")
         page.wait_for_timeout(350)
         txt = page.inner_text("#view")
         check(f"route {r} renders content", len(txt.strip()) > 20, txt[:120])
+
+    page.goto(U + "#/barcode/scan", wait_until="networkidle")
+    page.wait_for_timeout(350)
+    check("drop zone lays out as a block", page.evaluate("getComputedStyle(document.querySelector('#bs-drop')).display") == "block")
+    check("drop zone text stays inside its box", page.evaluate("""(() => {
+      const z = document.querySelector('#bs-drop').getBoundingClientRect();
+      return [...document.querySelectorAll('#bs-drop strong, #bs-drop > span')].every((n) => {
+        const r = n.getBoundingClientRect();
+        return r.left >= z.left - 1 && r.right <= z.right + 1 && r.top >= z.top - 1 && r.bottom <= z.bottom + 1;
+      });
+    })()"""))
 
     # Missing icons would show up here
     missing = page.evaluate("window.__missingIcons ? [...window.__missingIcons] : []")

@@ -125,7 +125,7 @@
 
 ## Shell and accessibility
 
-- Floating dock (bottom bar on phones): QR, Barcode, Cipher, Learn, Quiz, Tools, plus search, theme and settings.
+- Floating dock pinned to the bottom on every screen: QR, Barcode, Cipher, Learn, Quiz, Tools, plus search, theme and settings.
 - Command palette: Ctrl+K or / opens search over every room, every lesson and settings.
 - Keyboard: Tab through all controls; Enter and Space on dropzones; 1 to 4 in the quiz.
 - Reduced motion, screen-reader labels, text alternatives for 3D views, no information conveyed by colour alone (icons and words accompany it).

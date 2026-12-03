@@ -3,6 +3,7 @@ import { inspect } from '../engines/inspector.js';
 import { icon, esc, $, toast, copyText, downloadText, burst, debounce, loadImage } from '../app/ui.js';
 import { store } from '../app/store.js';
 import { ensure } from '../app/loader.js';
+import { openCamera, describeCameraError } from '../app/camera.js';
 
 const LEVEL = { high: 'bad', caution: 'warn', low: 'ok', unknown: '' };
 const KIND = { url: 'Web link', script: 'Script or data (dangerous)', app: 'App install', payment: 'Payment request', contact: 'Contact action', wifi: 'Wi-Fi login', data: 'Contact or calendar data', text: 'Plain text', empty: 'Empty' };
@@ -44,6 +45,7 @@ export default {
             <div class="row" style="margin-bottom:12px">
               <button class="btn primary" id="cam-start">${icon('camera')}Start camera</button>
               <button class="btn" id="cam-stop" disabled>${icon('pause')}Stop</button>
+              <button class="btn" id="cam-fallback" type="button" hidden>${icon('image')}Use an image</button>
               <label class="field" style="min-width:170px"><span>Camera</span><select class="select" id="cam-facing"><option value="environment">Back camera</option><option value="user">Front camera</option></select></label>
             </div>
             <div class="stage-3d" style="height:auto;aspect-ratio:4/3;min-height:220px">
@@ -139,6 +141,7 @@ export default {
       video.srcObject = null;
       $('#cam-start', el).disabled = false;
       $('#cam-stop', el).disabled = true;
+      $('#cam-fallback', el).hidden = true;
       state.textContent = 'The camera is off. It starts only when you press Start.';
     };
 
@@ -146,19 +149,21 @@ export default {
       try {
         await ensure('vendor/jsqr.js');
         state.textContent = 'Asking for camera permission…';
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: $('#cam-facing', el).value } }, audio: false });
+        stream = await openCamera($('#cam-facing', el).value);
         video.srcObject = stream;
         await video.play();
         $('#cam-start', el).disabled = true;
         $('#cam-stop', el).disabled = false;
+        $('#cam-fallback', el).hidden = true;
         state.textContent = 'Point the camera at a code. Keep it steady and well lit.';
         lastTick = 0;
         raf = requestAnimationFrame(loop);
       } catch (e) {
         stopCamera();
-        const denied = e && e.name === 'NotAllowedError';
-        state.textContent = denied ? 'Camera permission was refused. Allow it in your browser’s site settings, or use an image.' : 'The camera could not start here. Use an image instead.';
-        toast(state.textContent, 'bad', 'camera');
+        const msg = describeCameraError(e);
+        state.textContent = msg;
+        $('#cam-fallback', el).hidden = false;
+        toast(msg, 'bad', 'camera');
       }
     };
 
@@ -193,7 +198,11 @@ export default {
     $('#cam-facing', el).addEventListener('change', () => { if (stream) { stopCamera(); startCamera(); } });
     const fileInput = $('#img-file', el);
     const drop = $('#img-drop', el);
-    drop.addEventListener('click', () => fileInput.click());
+    $('#cam-fallback', el).addEventListener('click', () => {
+      drop.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      drop.focus({ preventScroll: true });
+    });
+    drop.addEventListener('click', (e) => { e.preventDefault(); fileInput.click(); });
     drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
     fileInput.addEventListener('change', () => fileInput.files[0] && decodeImage(fileInput.files[0]));
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));

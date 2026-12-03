@@ -92,15 +92,18 @@
 .output.empty { color: var(--muted); font-style: italic; }
 
 .dropzone {
+  display: block; width: 100%;
   border: 1.5px dashed var(--border-strong); border-radius: var(--radius-lg); padding: var(--space-6);
   text-align: center; background: var(--surface); transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur);
   cursor: pointer;
 }
+.dropzone:hover, .dropzone:focus-visible { border-color: var(--accent); background: var(--surface-2); }
 .dropzone.over { border-color: var(--accent); background: var(--surface-2); transform: scale(1.01); }
 .dropzone strong { display: block; font-family: var(--font-display); font-size: var(--fs-lg); margin-bottom: 4px; }
+.dropzone > span { display: block; }
 
-.toasts { position: fixed; z-index: 120; right: 16px; bottom: 16px; display: grid; gap: 10px; max-width: min(380px, calc(100% - 32px)); }
-@media (max-width: 860px) { .toasts { bottom: calc(84px + env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; } }
+.toasts { position: fixed; z-index: 120; right: 16px; bottom: calc(108px + env(safe-area-inset-bottom)); display: grid; gap: 10px; max-width: min(380px, calc(100% - 32px)); }
+@media (max-width: 860px) { .toasts { bottom: calc(96px + env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; } }
 .toast { background: var(--surface-solid); border: 1px solid var(--border-strong); color: var(--text); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); font-size: var(--fs-sm); display: flex; gap: 10px; align-items: flex-start; animation: toast-in var(--dur) var(--ease-spring); }
 .toast.ok { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
 .toast.bad { border-color: color-mix(in srgb, var(--bad) 55%, transparent); }

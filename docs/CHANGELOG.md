@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.0.1: bottom dock and UI fixes
+
+### Changed
+
+- The navigation dock now sits at the bottom on every screen, styled as a floating control deck: a nested rail,
+  a raised gradient pill for the current page, a glow tick, and a divider before the search, theme and settings tools.
+- Page, footer, toast and scroll spacing now clear the bottom dock.
+
+### Fixed
+
+- Image drop zones rendered as inline labels, so their dashed border and padding collapsed and the text overlapped.
+  They now lay out as full-width blocks.
+- Camera start failures now report the real reason (no camera, permission refused, camera busy, insecure page) and
+  show a "Use an image" button that scrolls to and focuses the drop zone.
+- Starting a camera with an unavailable facing mode now retries with the default camera.
+- The "Skip to content" link changed the hash to `#view` and showed the not-found page; it now focuses the page
+  container without navigating.
+- Clicking a drop zone no longer risks opening the file picker twice.
+- Switching pages while a debounced preview was pending could throw on removed DOM; the router now swaps in a fresh
+  view container, so stale timers write to a detached tree instead of missing nodes.
+
 ## 4.0.0: public static edition
 
 This edition replaces the earlier Flask application. The earlier code remains in the repository history

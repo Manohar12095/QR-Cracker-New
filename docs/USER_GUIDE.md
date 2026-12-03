@@ -1,6 +1,6 @@
 # User guide
 
-Open the lab, then choose a room from the dock at the top (on phones, the bar at the bottom).
+Open the lab, then choose a room from the dock at the bottom of the screen.
 Press **Ctrl+K** (or **/**) to search anything, including lessons and tools.
 
 ## QR Studio

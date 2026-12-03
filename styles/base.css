@@ -1,6 +1,6 @@
 /* Base: reset, type, layout, the floating dock, focus and motion rules. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-bottom: 120px; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -38,69 +38,83 @@ pre { background: var(--surface-solid); border: 1px solid var(--border); border-
 [hidden] { display: none !important; }
 .ambient { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
-/* ---------- Dock (floating top navigation; bottom bar on phones) ---------- */
+/* ---------- Dock: a floating control deck pinned to the bottom ---------- */
 .dock {
-  position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  position: fixed; z-index: 50; top: auto; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
   width: min(1180px, calc(100% - 24px));
   display: flex; align-items: center; gap: var(--space-3);
-  padding: 8px 10px 8px 12px;
-  background: color-mix(in srgb, var(--surface-solid) 78%, transparent);
+  padding: 8px 10px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-solid) 98%, transparent), color-mix(in srgb, var(--surface-solid) 92%, transparent));
   border: 1px solid var(--border);
-  border-radius: 999px;
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-radius: 22px;
+  box-shadow: 0 28px 60px -26px rgba(8, 6, 20, .6), 0 10px 24px -18px rgba(8, 6, 20, .45), inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  animation: dock-rise var(--dur-slow) var(--ease-out) both;
 }
-.dock::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55; pointer-events: none; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); white-space: nowrap; padding: 2px 6px; }
-.brand-logo { height: 58px; width: auto; flex: none; display: block; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 4px 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, .10); }
-.brand-text { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: .01em; }
+@keyframes dock-rise { from { opacity: 0; } to { opacity: 1; } }
+.dock::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .5; pointer-events: none; }
+.dock::after { content: ""; position: absolute; left: 26px; right: 26px; top: 0; height: 2px; border-radius: 2px; background: var(--grad); opacity: .7; pointer-events: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); white-space: nowrap; padding: 2px 6px; border-radius: 14px; }
+.brand:hover { background: var(--surface-2); }
+.brand-logo { height: 46px; width: auto; flex: none; display: block; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 3px 5px; box-shadow: 0 2px 10px rgba(0, 0, 0, .10); }
+.brand-text { font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: .01em; }
 .brand-text small { font-family: var(--font-mono); font-size: .62rem; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: var(--grad-soft); border: 1px solid var(--border); vertical-align: middle; }
-.dock-nav { display: flex; gap: 4px; flex: 1; min-width: 0; justify-content: center; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.dock-nav { display: flex; gap: 2px; flex: 1; min-width: 0; justify-content: center; padding: 4px; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .dock-nav::-webkit-scrollbar { display: none; }
-.dock-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: var(--fs-sm); white-space: nowrap; transition: color var(--dur-fast), background var(--dur-fast); }
-.dock-link:hover { color: var(--text); background: var(--surface-2); }
-.dock-link[aria-current="page"] { color: var(--on-accent); background: var(--grad); font-weight: 700; box-shadow: var(--glow); }
+.dock-link { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 12px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: var(--fs-sm); white-space: nowrap; transition: color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast); }
+.dock-link:hover { color: var(--text); background: var(--surface-2); transform: translateY(-2px); }
+.dock-link[aria-current="page"] { color: var(--on-accent); background: var(--grad); font-weight: 700; transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(var(--ambient-rgb), .9), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.dock-link[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 16px; height: 2px; border-radius: 2px; transform: translateX(-50%); background: color-mix(in srgb, #fff 72%, transparent); box-shadow: 0 0 8px color-mix(in srgb, #fff 55%, transparent); }
 .dock-link svg { width: 16px; height: 16px; }
-.dock-tools { display: flex; gap: 4px; flex: none; }
+.dock-tools { display: flex; gap: 4px; flex: none; position: relative; padding-left: 10px; }
+.dock-tools::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 26px; transform: translateY(-50%); background: var(--border); }
 .dock-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid transparent; background: transparent; color: var(--text); cursor: pointer; text-decoration: none; transition: background var(--dur-fast), transform var(--dur-fast) var(--ease-spring); }
-.dock-btn:hover { background: var(--surface-2); transform: translateY(-1px) scale(1.06); }
+.dock-btn:hover { background: var(--surface-2); transform: translateY(-2px) scale(1.06); }
 .dock-btn svg { width: 19px; height: 19px; }
 .dock-nav-label { display: inline; }
 /* Every icon has a sane default size; each context sets its own when it needs one. */
 svg.ico { width: 20px; height: 20px; flex: none; vertical-align: middle; }
 
-main.view { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 118px 0 var(--space-10); outline: none; }
+main.view { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 132px; outline: none; }
 /* The router moves focus to the page container for screen readers; that container should not show a focus ring. */
 main.view:focus, main.view:focus-visible { outline: none; box-shadow: none; }
-.foot { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto var(--space-10); padding: var(--space-5) 0; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--fs-sm); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+.foot { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto calc(118px + env(safe-area-inset-bottom)); padding: var(--space-5) 0; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--fs-sm); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
 .foot p { margin: 0; }
 .foot-credit { flex-basis: 100%; padding-top: var(--space-3); border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
 .foot-credit strong { color: var(--text); font-weight: 700; }
 .foot-logo { height: 42px; width: auto; flex: none; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 3px 6px; }
 
 @media (max-width: 860px) {
-  .dock { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); border-radius: 22px; padding: 6px; }
+  .dock { bottom: max(10px, env(safe-area-inset-bottom)); border-radius: 20px; padding: 6px; gap: var(--space-2); }
   .dock-nav { justify-content: flex-start; }
   .dock-link span { display: none; }
   .dock-link { padding: 10px; }
   .brand-text { display: none; }
   .brand { padding: 4px; }
-  .brand-logo { height: 46px; }
-  main.view { padding-top: 40px; padding-bottom: 120px; }
-  .foot { margin-bottom: 110px; }
+  .brand-logo { height: 42px; }
+  main.view { padding-top: 24px; padding-bottom: 120px; }
+  .foot { margin-bottom: calc(112px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) {
   #theme-btn { display: none; }
 }
 @media (max-width: 420px) {
-  .dock { gap: 6px; padding: 6px 6px 6px 8px; }
-  .dock-link { padding: 9px 8px; }
-  .dock-btn { width: 36px; height: 36px; }
+  .dock { gap: 4px; padding: 5px; }
+  .dock-nav { gap: 1px; padding: 3px; }
+  .dock-link { padding: 8px 7px; }
+  .dock-btn { width: 34px; height: 34px; }
   .dock-btn svg { width: 18px; height: 18px; }
   .brand { padding: 2px; }
-  .brand-logo { height: 40px; padding: 2px 5px; }
+  .brand-logo { height: 36px; padding: 2px 5px; }
   .dock-nav { justify-content: flex-start; }
+  .dock-tools { gap: 2px; padding-left: 4px; }
+}
+
+@media (max-width: 360px) {
+  .dock-nav { mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); scroll-snap-type: x proximity; }
+  .dock-link { scroll-snap-align: center; }
 }
 
 /* ---------- Layout helpers ---------- */

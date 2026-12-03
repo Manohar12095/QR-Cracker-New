@@ -40,6 +40,7 @@ OVERFLOW = """() => {
     vw, docW,
     overflow: docW > vw + 1 || document.body.scrollWidth > vw + 1,
     dockOut: dr ? (dr.left < -1 || dr.right > vw + 1) : false,
+    dockAtBottom: dr ? (dr.top > window.innerHeight * 0.5 && dr.bottom <= window.innerHeight + 1) : false,
     unnamed, links: nav.length,
   };
 }"""
@@ -57,9 +58,9 @@ with sync_playwright() as p:
             pg.goto(U + r, wait_until="networkidle")
             pg.wait_for_timeout(350)
             res = pg.evaluate(OVERFLOW)
-            if res["overflow"] or res["dockOut"] or res["unnamed"] or res["links"] < 6:
+            if res["overflow"] or res["dockOut"] or res["dockAtBottom"] is False or res["unnamed"] or res["links"] < 6:
                 bad.append((r, res))
-        check(f"{label} {w}x{h}: all routes fit, dock named and in view", not bad, bad[:3])
+        check(f"{label} {w}x{h}: all routes fit, dock at the bottom, named and in view", not bad, bad[:3])
         check(f"{label} {w}x{h}: no page or console errors", not errs, errs[:3])
         ctx.close()
 

@@ -152,7 +152,7 @@ export default {
       $('#hash-verdict', el).className = hit ? 'ok-text' : 'error-text';
     };
     fileInput.addEventListener('change', () => fileInput.files[0] && show(fileInput.files[0]));
-    drop.addEventListener('click', () => fileInput.click());
+    drop.addEventListener('click', (e) => { e.preventDefault(); fileInput.click(); });
     drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));

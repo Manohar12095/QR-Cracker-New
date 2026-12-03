@@ -185,9 +185,22 @@ function setupPalette() {
   });
 }
 
+function setupSkipLink() {
+  const skip = document.querySelector('[data-skip]');
+  if (!skip) return;
+  skip.addEventListener('click', (e) => {
+    e.preventDefault();
+    const view = document.getElementById('view');
+    if (!view) return;
+    view.focus({ preventScroll: false });
+    view.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+}
+
 export function initShell() {
   applyTheme(store.get('settings.theme', 'paper'));
   renderNav();
+  setupSkipLink();
   $('#palette-btn').innerHTML = icon('search');
   const settingsLink = document.querySelector('.dock-tools a[href="#/settings"]');
   if (settingsLink) settingsLink.innerHTML = icon('settings');
