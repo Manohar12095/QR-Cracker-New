@@ -101,6 +101,7 @@ export default {
     };
 
     const refresh = debounce(async () => {
+      if (!el.isConnected) return;
       const id = ++runId;
       readOptions();
       const f = formatById(STATE.format);
@@ -120,8 +121,9 @@ export default {
       try {
         await ensureBwip();
         const canvas = await renderBarcodeCanvas(v, { scale: STATE.scale, height: STATE.bar, showText: STATE.showText, barColor: STATE.barColor, background: STATE.bg });
-        if (id !== runId) return;
+        if (id !== runId || !el.isConnected) return;
         const svg = await renderBarcodeSvg(v, { scale: STATE.scale, height: STATE.bar, showText: STATE.showText, barColor: STATE.barColor, background: STATE.bg });
+        if (id !== runId || !el.isConnected) return;
         canvas.setAttribute('role', 'img');
         canvas.setAttribute('aria-label', `${v.label} barcode for ${v.display}`);
         canvas.style.maxWidth = '100%';
@@ -138,7 +140,7 @@ export default {
         ids.forEach((s) => ($(s, el).disabled = false));
         if (bars3d) bars3d.setSvg(svg);
       } catch (e) {
-        $('#bc-preview', el).innerHTML = `<p class="error-text">${esc(e.message)}</p>`;
+        if (el.isConnected) $('#bc-preview', el).innerHTML = `<p class="error-text">${esc(e.message)}</p>`;
       }
     }, 140);
 

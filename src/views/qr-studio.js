@@ -158,7 +158,9 @@ export default {
     };
 
     let runId = 0;
+    const alive = () => el.isConnected;
     const refresh = debounce(async () => {
+      if (!alive()) return;
       const id = ++runId;
       readStyle();
       const built = buildPayload(STATE.type, STATE.fields);
@@ -178,7 +180,7 @@ export default {
       $('#qr-bytes', el).textContent = `${built.bytes} bytes encoded`;
       try {
         const canvas = await renderQr(built.payload, { ...STATE.style }, 512);
-        if (id !== runId) return;
+        if (id !== runId || !alive()) return;
         STATE.canvas = canvas;
         const img = canvas;
         img.setAttribute('role', 'img');
@@ -189,11 +191,11 @@ export default {
         $('#qr-checks', el).innerHTML = readabilityChecks(STATE.style, built.payload, built.bytes).map((c) => `<li class="${c.level === 'ok' ? 'ok' : c.level === 'bad' ? 'bad' : c.level === 'warn' ? 'warn' : ''}">${esc(c.text)}</li>`).join('');
         $('#qr-test', el).innerHTML = '<span class="muted">Running a test scan…</span>';
         const test = await decodeCheck(canvas, built.payload);
-        if (id !== runId) return;
+        if (id !== runId || !alive()) return;
         $('#qr-test', el).innerHTML = `<div class="verdict ${test.state === 'pass' ? 'low' : test.state === 'fail' ? 'high' : ''}">${icon(test.state === 'pass' ? 'check' : 'info')}<div><strong>${test.state === 'pass' ? 'Test scan passed' : test.state === 'fail' ? 'Test scan failed' : 'Test scan'}</strong><span class="small">${esc(test.text)}</span></div></div>`;
         if (card3d) card3d.setCanvas(canvas);
       } catch (e) {
-        $('#qr-preview', el).innerHTML = `<p class="error-text">${esc(e.message)}</p>`;
+        if (alive()) $('#qr-preview', el).innerHTML = `<p class="error-text">${esc(e.message)}</p>`;
       }
     }, 150);
 

@@ -41,11 +41,16 @@ async function render() {
       break;
     }
   }
-  const view = document.getElementById('view');
+  const oldView = document.getElementById('view');
   if (typeof cleanup === 'function') {
     try { cleanup(); } catch (e) { /* a view's cleanup must not stop navigation */ }
   }
   cleanup = null;
+  // Swap in a fresh container instead of emptying the old one. Any debounced
+  // timer or in-flight task left over from the previous view keeps a detached
+  // subtree it can still write to, so it cannot throw on missing nodes.
+  const view = oldView.cloneNode(false);
+  oldView.replaceWith(view);
   view.innerHTML = '<p class="muted" style="padding:40px 0;text-align:center">Loading…</p>';
   if (!match) {
     view.innerHTML = '';
